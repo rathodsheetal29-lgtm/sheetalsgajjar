@@ -19,25 +19,90 @@ export interface HighlightMetric {
   accent: "blue" | "purple" | "indigo" | "cyan" | "violet";
 }
 
-export interface ExpertiseCategory {
-  id: "mobile" | "cloud" | "delivery" | "leadership";
-  title: string;
-  tagline: string;
-  description: string;
-  skills: string[];
-  accentGradient: string;
+export type ExpertiseCategoryId = "mobile" | "cloud" | "delivery" | "ai";
+
+export type SkillIconKey =
+  | "flutter"
+  | "react-native"
+  | "native-android"
+  | "native-ios"
+  | "kotlin"
+  | "java"
+  | "jetpack-compose"
+  | "kmm"
+  | "swift"
+  | "objective-c"
+  | "aws"
+  | "azure"
+  | "firebase"
+  | "rest-apis"
+  | "cicd"
+  | "agile"
+  | "scrum"
+  | "jira"
+  | "team-leadership"
+  | "client-management"
+  | "project-management"
+  | "delivery-management"
+  | "generative-ai"
+  | "prompt-engineering"
+  | "ai-tools"
+  | "creative-experiments";
+
+export interface ExpertiseSkillItem {
+  id: SkillIconKey;
+  name: string;
+  focusTag: string;
 }
 
-export interface FeaturedProject {
+export interface ExpertisePillar {
+  id: ExpertiseCategoryId;
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface ExpertiseCategory {
+  id: ExpertiseCategoryId;
+  title: string;
+  shortTitle: string;
+  tagline: string;
+  description: string;
+  overviewHighlight: string;
+  skills: ExpertiseSkillItem[];
+  accentGradient: string;
+  accentColor: "blue" | "cyan" | "purple" | "violet";
+}
+
+export type ProjectFilterId = "all" | "android" | "ios" | "flutter" | "react-native";
+
+export type ProjectPlatformTag = Exclude<ProjectFilterId, "all">;
+
+export interface ProjectScreenshotItem {
+  id: string;
+  title: string;
+  caption: string;
+  imageSrc: string;
+}
+
+export interface PortfolioProjectItem {
   id: string;
   title: string;
   platformTag: string;
   category: string;
   summary: string;
-  placeholderNote: string;
+  capabilities: string[];
+  roleTitle: string;
+  responsibilities: string[];
+  deliveryHighlights: string[];
   stackTags: string[];
-  mockupVariant: "commerce" | "marketplace" | "news" | "education";
-  gradient: string;
+  filterPlatforms: ProjectPlatformTag[];
+  androidAvailable: boolean;
+  iosAvailable: boolean;
+  androidStoreUrl: string | null;
+  iosStoreUrl: string | null;
+  accentGradient: string;
+  screenshots: ProjectScreenshotItem[];
 }
 
 export interface CareerEntry {
@@ -45,7 +110,10 @@ export interface CareerEntry {
   period: string;
   role: string;
   organization: string;
+  location: string;
+  experienceHighlights?: string[];
   summary: string;
+  responsibilities?: string[];
   tags: string[];
   isPlaceholder?: boolean;
 }
@@ -87,6 +155,27 @@ export interface SocialProfileConfig {
   accent: string;
 }
 
+export interface AboutInteractiveHighlight {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+}
+
+export interface AboutJourneyNode {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+export interface PersonalityCard {
+  id: "professional" | "creative";
+  badge: string;
+  title: string;
+  description: string;
+  traits: string[];
+}
+
 export interface SiteTranslations {
   localeName: string;
   nav: {
@@ -123,18 +212,34 @@ export interface SiteTranslations {
   intro: {
     eyebrow: string;
     heading: string;
-    body: string;
-    pillars: { title: string; subtitle: string }[];
+    paragraphs: string[];
+    routeOrigin: string;
+    routeOriginLabel: string;
+    routeDestination: string;
+    routeDestinationLabel: string;
+    routeCaption: string;
+    interactiveHighlights: AboutInteractiveHighlight[];
+    journeyTitle: string;
+    journeyNodes: AboutJourneyNode[];
+    personalityTitle: string;
+    personalityCards: PersonalityCard[];
     photoTitle: string;
     photoSubtitle: string;
     photoHint: string;
     careerCta: string;
-    skillsTags: string[];
   };
   expertise: {
     eyebrow: string;
     heading: string;
     subheading: string;
+    allTabLabel: string;
+    allTabTagline: string;
+    overviewLabel: string;
+    overviewHeading: string;
+    overviewSummary: string;
+    overviewPillars: ExpertisePillar[];
+    focusLabel: string;
+    selectedSkillHint: string;
     categories: ExpertiseCategory[];
   };
   projects: {
@@ -142,18 +247,39 @@ export interface SiteTranslations {
     heading: string;
     subheading: string;
     viewCaseStudy: string;
-    mockupBadge: string;
     modalTitleSuffix: string;
-    modalNotice: string;
     modalClose: string;
-    items: FeaturedProject[];
+    filters: { id: ProjectFilterId; label: string }[];
+    availabilityLabel: string;
+    capabilitiesHeading: string;
+    technologiesLabel: string;
+    roleHeading: string;
+    highlightsHeading: string;
+    storesHeading: string;
+    storePendingNote: string;
+    openPlayStoreLabel: string;
+    openAppStoreLabel: string;
+    prevScreenLabel: string;
+    nextScreenLabel: string;
+    screensCountLabel: string;
+    emptyFilterTitle: string;
+    emptyFilterMessage: string;
+    resetFilterLabel: string;
   };
   career: {
     eyebrow: string;
-    heading: string;
+    headingPrefix: string;
+    headingHighlight: string;
     subheading: string;
-    editableBadge: string;
-    verifiedBadge: string;
+    startJourneyLabel: string;
+    nextChapterLabel: string;
+    previousChapterLabel: string;
+    showFullJourneyLabel: string;
+    backToChaptersLabel: string;
+    replayJourneyLabel: string;
+    currentChapterLabel: string;
+    fullJourneyHeading: string;
+    fullJourneySubheading: string;
   };
   certifications: {
     eyebrow: string;
