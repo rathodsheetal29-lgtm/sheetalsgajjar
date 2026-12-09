@@ -1,114 +1,160 @@
 "use client";
 
-import { useRef, useState, type ComponentType, type SVGProps } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Layers, Sparkles } from "lucide-react";
 import {
-  GraduationCap,
-  Mic2,
-  Music2,
-  Sparkles,
-  WandSparkles,
-} from "lucide-react";
-import { YouTubeIcon } from "@/components/icons/BrandIcons";
+  CREATIVE_VENTURE_ICONS,
+  CreativeVentureCard,
+} from "@/components/creative/CreativeVentureCard";
+import { CreativeVentureShowcase } from "@/components/creative/CreativeVentureShowcase";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { useGsapReveal } from "@/hooks/useGsapReveal";
-import type { CreativeCardItem } from "@/types/portfolio";
-
-const ICON_MAP: Record<CreativeCardItem["iconKey"], ComponentType<SVGProps<SVGSVGElement>>> = {
-  kidspro: GraduationCap,
-  "magic-bag": WandSparkles,
-  corporate: Mic2,
-  youtube: YouTubeIcon,
-  music: Music2,
-};
+import { CREATIVE_VENTURES_DATA } from "@/data/creativeWorldData";
+import type { CreativeVentureId } from "@/types/portfolio";
 
 export function BeyondTechSection() {
   const { t } = useLanguage();
-  const sectionRef = useRef<HTMLElement>(null);
-  const [activeCardId, setActiveCardId] = useState<string>(
-    t.creativeWorld.items[0]?.id ?? "kidspro"
-  );
+  const [selectedVentureId, setSelectedVentureId] = useState<CreativeVentureId | null>(null);
 
-  useGsapReveal(sectionRef, { selector: ".beyond-card", stagger: 0.08 });
+  const selectedVenture = selectedVentureId
+    ? (CREATIVE_VENTURES_DATA.find((v) => v.id === selectedVentureId) ?? null)
+    : null;
 
   return (
-    <section id="creative-world" ref={sectionRef} className="relative scroll-mt-24 py-20 sm:py-28">
+    <section
+      id="creative-world"
+      className="relative scroll-mt-24 overflow-x-clip py-20 sm:py-28"
+    >
+      {/* Playful Creative Aurora Orbs (Cyan, Fuchsia, Amber, Purple on Navy foundation) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="animate-float-slow absolute -left-24 top-16 h-80 w-80 rounded-full bg-fuchsia-500/14 blur-3xl dark:bg-fuchsia-600/20" />
+        <div className="animate-float-reverse absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-cyan-500/14 blur-3xl dark:bg-cyan-500/18" />
+        <div className="absolute bottom-10 left-1/3 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl dark:bg-purple-600/20" />
+      </div>
+
       <div id="ventures" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-purple-600 dark:text-purple-400">
-              <Sparkles className="h-3.5 w-3.5 text-blue-500" />
+        {/* Cinematic Main Intro */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-gradient-to-r from-blue-500/10 via-fuchsia-500/10 to-amber-500/10 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.2em] text-purple-700 dark:text-fuchsia-300">
+              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
               {t.creativeWorld.eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              {t.creativeWorld.heading}
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+              Beyond Technology,{" "}
+              <span className="bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
+                Into Creativity
+              </span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              {t.creativeWorld.subheading}
+            <p className="mt-3 text-base sm:text-lg font-medium leading-relaxed text-slate-600 dark:text-slate-300">
+              &ldquo;{t.creativeWorld.subheading}&rdquo;
             </p>
           </div>
 
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 font-mono text-xs font-medium text-purple-700 dark:text-purple-300">
-            <span className="h-2 w-2 rounded-full bg-purple-500 animate-pulse" />
-            {t.creativeWorld.exploreLabel}
+          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 font-mono text-xs font-medium text-purple-700 dark:text-purple-200">
+            <span className="h-2 w-2 rounded-full bg-fuchsia-400 animate-pulse" />
+            {t.creativeWorld.exploreLabel} · {CREATIVE_VENTURES_DATA.length} Chapters
           </span>
-        </div>
+        </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {t.creativeWorld.items.map((item, idx) => {
-            const Icon = ICON_MAP[item.iconKey];
-            const isActive = activeCardId === item.id;
-            const spanClass = idx === 3 ? "lg:col-span-2" : "";
+        {/* Category Navigation Strip (6 Ventures + Universe Overview) */}
+        <div
+          role="tablist"
+          aria-label={t.creativeWorld.heading}
+          className="mt-8 flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedVentureId === null}
+            onClick={() => setSelectedVentureId(null)}
+            className={`relative inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+              selectedVentureId === null
+                ? "border-transparent text-white shadow-lg shadow-purple-600/25"
+                : "border-slate-900/10 dark:border-white/10 bg-white/80 dark:bg-[#09132e]/85 text-slate-700 dark:text-slate-300 hover:border-fuchsia-400/50"
+            }`}
+          >
+            {selectedVentureId === null && (
+              <motion.span
+                layoutId="creativeNavPill"
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-blue-600 via-fuchsia-600 to-amber-500"
+              />
+            )}
+            <Layers className="relative z-10 h-3.5 w-3.5" />
+            <span className="relative z-10">{t.creativeWorld.allTabLabel}</span>
+          </button>
+
+          {CREATIVE_VENTURES_DATA.map((venture) => {
+            const Icon = CREATIVE_VENTURE_ICONS[venture.iconKey];
+            const isSelected = selectedVentureId === venture.id;
 
             return (
-              <motion.button
-                key={item.id}
+              <button
+                key={venture.id}
                 type="button"
-                onClick={() => setActiveCardId(item.id)}
-                whileHover={{ y: -6, scale: 1.01 }}
-                whileTap={{ scale: 0.99 }}
-                transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className={`beyond-card ${spanClass} group relative flex flex-col justify-between overflow-hidden rounded-3xl border text-left p-6 sm:p-7 shadow-lg backdrop-blur-xl transition-all duration-300 ${
-                  isActive
-                    ? "border-purple-500/60 bg-white/95 dark:bg-[#0d193d]/95 ring-1 ring-purple-500/30"
-                    : `border-slate-900/10 dark:border-white/10 bg-white/80 dark:bg-[#09122b]/80 ${item.borderGlow}`
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setSelectedVentureId(venture.id)}
+                className={`relative inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  isSelected
+                    ? "border-transparent text-white shadow-lg shadow-purple-600/25"
+                    : "border-slate-900/10 dark:border-white/10 bg-white/80 dark:bg-[#09132e]/85 text-slate-700 dark:text-slate-300 hover:border-fuchsia-400/50"
                 }`}
               >
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${item.accentGradient} opacity-60 transition-opacity duration-300 group-hover:opacity-100`}
-                />
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/40 dark:border-white/15 bg-white/85 dark:bg-[#0b1738]/90 text-blue-600 dark:text-blue-300 shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
-                      <Icon className="h-5 w-5" />
-                    </span>
-
-                    <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <p className="mt-5 font-mono text-[11px] font-medium uppercase tracking-wider text-purple-700 dark:text-purple-300">
-                    {item.tag}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="relative z-10 mt-6 flex items-center justify-between border-t border-slate-900/10 dark:border-white/10 pt-3.5 font-mono text-[11px] text-slate-600 dark:text-slate-300">
-                  <span>{isActive ? `● ${t.creativeWorld.exploreLabel}` : `0${idx + 1}`}</span>
-                  <span className="h-1.5 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 opacity-75 transition-all duration-300 group-hover:w-14" />
-                </div>
-              </motion.button>
+                {isSelected && (
+                  <motion.span
+                    layoutId="creativeNavPill"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className={`absolute inset-0 -z-0 rounded-full bg-gradient-to-r ${venture.pillGradient}`}
+                  />
+                )}
+                <Icon className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">{venture.shortTitle}</span>
+              </button>
             );
           })}
         </div>
+
+        {/* Interactive Switch: 6-Card Asymmetric Bento OR Detailed Showcase */}
+        <AnimatePresence mode="wait">
+          {selectedVenture ? (
+            <CreativeVentureShowcase
+              key={selectedVenture.id}
+              venture={selectedVenture}
+              allVentures={CREATIVE_VENTURES_DATA}
+              onBack={() => setSelectedVentureId(null)}
+              onSelectVenture={(id) => setSelectedVentureId(id)}
+              backLabel={t.creativeWorld.backToWorldLabel}
+              watchLabel={t.creativeWorld.watchVideoLabel}
+            />
+          ) : (
+            <motion.div
+              key="creative-universe-overview"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28 }}
+              className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12"
+            >
+              {CREATIVE_VENTURES_DATA.map((venture, idx) => (
+                <CreativeVentureCard
+                  key={venture.id}
+                  venture={venture}
+                  index={idx}
+                  exploreCta={t.creativeWorld.exploreCta}
+                  onExplore={(id) => setSelectedVentureId(id)}
+                />
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

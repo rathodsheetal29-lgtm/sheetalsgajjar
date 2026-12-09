@@ -128,6 +128,114 @@ export interface CertificationEntry {
   isPlaceholder?: boolean;
 }
 
+export interface AchievementCounterItem {
+  id: string;
+  target: number;
+  rangeStart?: number;
+  suffix: string;
+  label: string;
+  detail: string;
+  accent: "blue" | "cyan" | "purple" | "amber";
+}
+
+export interface PortfolioCertificationItem {
+  id: string;
+  category: "professional" | "ai-tech";
+  title: string;
+  issuer: string | null;
+  issueDate: string | null;
+  credentialId: string | null;
+  certificateImageSrc: string | null;
+  focusSummary: string;
+  badgeVariant: "scrum" | "pm" | "ai-databricks" | "ai-gen" | "prompt" | "ai-workshop";
+}
+
+export interface SpecialMomentPhoto {
+  id: string;
+  title: string;
+  occasion: string;
+  caption: string;
+  imageSrc: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export type CreativeVentureId =
+  | "kidspro"
+  | "rishi-magic-bag"
+  | "content-creation"
+  | "music-songwriting"
+  | "ai-experiments"
+  | "visual-production"
+  | "lifestyle-adventures";
+
+export interface CreativeMediaVideo {
+  id: string;
+  title: string;
+  subtitle: string;
+  youtubeUrl: string;
+  thumbnailUrl: string;
+  tag: string;
+}
+
+export interface CreativeExternalLink {
+  id: string;
+  label: string;
+  handle: string;
+  url: string;
+  platform: "youtube" | "instagram" | "website" | "email";
+}
+
+export interface CreativeCharacterProfile {
+  id: "rishi" | "mom" | "magic-bag";
+  name: string;
+  role: string;
+  description: string;
+  badgeGradient: string;
+}
+
+export interface CreativePassionItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  gradient: string;
+  iconKey:
+    | "cooking"
+    | "dancing"
+    | "photography"
+    | "editing"
+    | "travel"
+    | "driving"
+    | "reels";
+  mediaUrl?: string | null;
+  mediaLabel?: string;
+}
+
+export interface CreativeVentureItem {
+  id: CreativeVentureId;
+  shortTitle: string;
+  title: string;
+  categoryLabel: string;
+  tagline: string;
+  headline: string;
+  description: string;
+  accentGradient: string;
+  pillGradient: string;
+  borderGlow: string;
+  badgeTextClass: string;
+  iconKey: CreativeVentureId;
+  highlights: string[];
+  pillars?: { title: string; detail: string }[];
+  externalLinks?: CreativeExternalLink[];
+  videos?: CreativeMediaVideo[];
+  characters?: CreativeCharacterProfile[];
+  passions?: CreativePassionItem[];
+  ctaJumpTo?: CreativeVentureId;
+  ctaJumpLabel?: string;
+}
+
 export interface CreativeCardItem {
   id: string;
   title: string;
@@ -136,6 +244,27 @@ export interface CreativeCardItem {
   accentGradient: string;
   borderGlow: string;
   iconKey: "kidspro" | "magic-bag" | "corporate" | "youtube" | "music";
+}
+
+export interface CorporateUnfilteredReelSlot {
+  id: string;
+  title: string;
+  topicTag: string;
+  description: string;
+  thumbnailSrc: string | null;
+  reelUrl: string | null;
+  isPlaceholder?: boolean;
+}
+
+export interface CorporateUnfilteredConfig {
+  eyebrow: string;
+  title: string;
+  tagline: string;
+  handle: string;
+  instagramUrl: string;
+  description: string;
+  themes: string[];
+  reelSlots: CorporateUnfilteredReelSlot[];
 }
 
 export interface LifestyleItem {
@@ -292,6 +421,11 @@ export interface SiteTranslations {
     eyebrow: string;
     heading: string;
     subheading: string;
+    allTabLabel: string;
+    exploreCta: string;
+    backToWorldLabel: string;
+    watchVideoLabel: string;
+    editableMediaNote: string;
     exploreLabel: string;
     items: CreativeCardItem[];
   };

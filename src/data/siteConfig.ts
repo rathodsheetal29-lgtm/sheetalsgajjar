@@ -108,24 +108,24 @@ export const SOCIAL_PROFILES: SocialProfileConfig[] = [
   {
     id: "instagram",
     name: "Instagram",
-    handle: "@sheetal-gajjar-placeholder",
-    url: null, // Paste supplied Instagram URL here
-    tagline: "Creative snapshots, travel moments, lifestyle & behind-the-scenes",
+    handle: "@sheetal1229",
+    url: "https://www.instagram.com/sheetal1229",
+    tagline: "Personal reels, travel snapshots, lifestyle & creative storytelling",
     accent: "from-pink-500/25 via-purple-500/20 to-amber-500/20",
   },
   {
     id: "youtube",
     name: "YouTube",
-    handle: "Sheetal Gajjar Channel",
-    url: null, // Paste supplied YouTube URL here
-    tagline: "Corporate Unfiltered, storytelling, music & digital content creation",
+    handle: "@sheetalsrathodgajjar518",
+    url: "https://www.youtube.com/@sheetalsrathodgajjar518",
+    tagline: "Original music videos, lifestyle Shorts, creative reels & digital storytelling",
     accent: "from-rose-600/25 via-red-500/20 to-purple-600/20",
   },
   {
     id: "linkedin",
     name: "LinkedIn",
-    handle: "Sheetal Gajjar",
-    url: null, // Paste supplied LinkedIn URL here
+    handle: "sheetal-rathod-4181a76a",
+    url: "https://www.linkedin.com/in/sheetal-rathod-4181a76a/",
     tagline: "Technical Project Management, mobile delivery & leadership insights",
     accent: "from-blue-600/25 via-sky-500/20 to-indigo-600/20",
   },

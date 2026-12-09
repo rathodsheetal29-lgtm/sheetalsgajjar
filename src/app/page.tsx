@@ -6,8 +6,9 @@ import { TechnicalExpertiseSection } from "@/components/TechnicalExpertiseSectio
 import { FeaturedProjectsSection } from "@/components/FeaturedProjectsSection";
 import { CareerTimelineSection } from "@/components/CareerTimelineSection";
 import { CertificationsSection } from "@/components/CertificationsSection";
+import { SpecialMomentsSection } from "@/components/SpecialMomentsSection";
 import { BeyondTechSection } from "@/components/BeyondTechSection";
-import { LifeBeyondSection } from "@/components/LifeBeyondSection";
+import { CorporateUnfilteredSection } from "@/components/CorporateUnfilteredSection";
 import { SocialMediaSection } from "@/components/SocialMediaSection";
 import { ConnectFooter } from "@/components/ConnectFooter";
 
@@ -23,8 +24,9 @@ export default function Home() {
         <FeaturedProjectsSection />
         <CareerTimelineSection />
         <CertificationsSection />
+        <SpecialMomentsSection />
         <BeyondTechSection />
-        <LifeBeyondSection />
+        <CorporateUnfilteredSection />
         <SocialMediaSection />
       </main>
       <ConnectFooter />
