@@ -23,11 +23,8 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import {
-  CAREER_MILESTONES,
-  type CareerFocusTile,
-  type CareerMilestone,
-} from "@/data/careerJourney";
+import type { CareerFocusTile, CareerMilestone } from "@/data/careerJourney";
+import { getLocalizedCareerMilestones } from "@/data/locales/careerTranslations";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SheetalJourneyAvatar } from "@/components/SheetalJourneyAvatar";
 import { CityLandmark } from "@/components/CityLandmarks";
@@ -175,8 +172,8 @@ function CareerInfoCard({
 }
 
 export function CareerTimelineSection() {
-  const { t } = useLanguage();
-  const milestones = CAREER_MILESTONES;
+  const { locale, t } = useLanguage();
+  const milestones = getLocalizedCareerMilestones(locale);
   const finalIndex = milestones.length - 1;
 
   // Initial state: ONLY cinematic introduction & START MY JOURNEY (no career cards shown)

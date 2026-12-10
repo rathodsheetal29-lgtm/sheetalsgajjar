@@ -305,10 +305,71 @@ export interface PersonalityCard {
   traits: string[];
 }
 
+export interface LocalizedAchievementsTranslations {
+  eyebrow: string;
+  headingPrefix: string;
+  headingHighlight: string;
+  subheading: string;
+  professionalEyebrow: string;
+  professionalHeading: string;
+  aiEyebrow: string;
+  aiHeading: string;
+  credentialsCountLabel: string;
+  badgeAi: string;
+  badgeLeadership: string;
+  issuerLabel: string;
+  dateIdLabel: string;
+  editableIssuerPlaceholder: string;
+  editableDatePlaceholder: string;
+  uploadPreviewCta: string;
+  previewBadge: string;
+  replaceCertCta: string;
+  clearPreviewCta: string;
+  uploadAriaPrefix: string;
+  modalEyebrow: string;
+  modalCloseLabel: string;
+  modalLocalNotePrefix: string;
+  modalLocalNoteMiddle: string;
+  modalLocalNoteSuffix: string;
+}
+
+export interface LocalizedMomentsTranslations {
+  eyebrow: string;
+  headingPrefix: string;
+  headingHighlight: string;
+  subheading: string;
+  galleryBadge: string;
+  viewFullPhotoLabel: string;
+  viewPhotoAriaPrefix: string;
+  closeLightboxLabel: string;
+}
+
+export interface LocalizedCorporateUnfilteredTranslations {
+  eyebrow: string;
+  tagline: string;
+  description: string;
+  themes: string[];
+  followCtaPrefix: string;
+  followCtaSuffix: string;
+  showcaseHeading: string;
+  editableSlotsBadge: string;
+  editableReelSlotBadge: string;
+  watchReelLabel: string;
+  openIgLabel: string;
+  reelSlots: {
+    id: string;
+    title: string;
+    topicTag: string;
+    description: string;
+  }[];
+}
+
 export interface SiteTranslations {
   localeName: string;
+  metaTitle: string;
   nav: {
     items: NavItem[];
+    brandSubtitle: string;
     connectCta: string;
     themeToLight: string;
     themeToDark: string;
@@ -331,6 +392,16 @@ export interface SiteTranslations {
     portraitHint: string;
     floatingRoleTag: string;
     floatingFocusTag: string;
+    floatingBadges: {
+      androidLabel: string;
+      androidSub: string;
+      iosLabel: string;
+      iosSub: string;
+      crossLabel: string;
+      crossSub: string;
+      agileLabel: string;
+      agileSub: string;
+    };
   };
   highlights: {
     eyebrow: string;
@@ -342,10 +413,13 @@ export interface SiteTranslations {
     eyebrow: string;
     heading: string;
     paragraphs: string[];
+    portraitBadgeLeft: string;
     routeOrigin: string;
     routeOriginLabel: string;
     routeDestination: string;
     routeDestinationLabel: string;
+    routeCardTitle: string;
+    routeStateLabel: string;
     routeCaption: string;
     interactiveHighlights: AboutInteractiveHighlight[];
     journeyTitle: string;
@@ -369,6 +443,8 @@ export interface SiteTranslations {
     overviewPillars: ExpertisePillar[];
     focusLabel: string;
     selectedSkillHint: string;
+    capabilitiesSuffix: string;
+    coreStackHighlightsLabel: string;
     categories: ExpertiseCategory[];
   };
   projects: {
@@ -391,6 +467,7 @@ export interface SiteTranslations {
     prevScreenLabel: string;
     nextScreenLabel: string;
     screensCountLabel: string;
+    viewScreenAriaPrefix: string;
     emptyFilterTitle: string;
     emptyFilterMessage: string;
     resetFilterLabel: string;
@@ -417,8 +494,12 @@ export interface SiteTranslations {
     editableBadge: string;
     verifiedBadge: string;
   };
+  achievements: LocalizedAchievementsTranslations;
+  moments: LocalizedMomentsTranslations;
   creativeWorld: {
     eyebrow: string;
+    headingPrefix: string;
+    headingHighlight: string;
     heading: string;
     subheading: string;
     allTabLabel: string;
@@ -427,8 +508,31 @@ export interface SiteTranslations {
     watchVideoLabel: string;
     editableMediaNote: string;
     exploreLabel: string;
+    chaptersSuffix: string;
+    characterUniverseEyebrow: string;
+    characterUniverseHeading: string;
+    verifiedEpisodesEyebrow: string;
+    watchOnYouTubeHeading: string;
+    originalCastLabel: string;
+    sunoLyricsLabel: string;
+    previousLabel: string;
+    nextLabel: string;
+    artwork: {
+      kidsProAppBadge: string;
+      kidSafeBadge: string;
+      earlyWords: string;
+      funNumbers: string;
+      shapesPlay: string;
+      aiPromptFlow: string;
+      aiPipelineSub: string;
+      recStatus: string;
+      timelineBadge: string;
+      highwaysLabel: string;
+      kitchenLabel: string;
+    };
     items: CreativeCardItem[];
   };
+  corporateUnfiltered: LocalizedCorporateUnfilteredTranslations;
   lifeBeyond: {
     eyebrow: string;
     heading: string;
@@ -443,13 +547,57 @@ export interface SiteTranslations {
     visitLabel: string;
     pendingLabel: string;
     pendingNotice: string;
+    taglines: Record<SocialProfileConfig["id"], string>;
   };
   connect: {
     eyebrow: string;
+    headingPrefix: string;
+    headingHighlight: string;
     heading: string;
     subheading: string;
     emailCta: string;
     topLink: string;
     copyright: string;
+    directDetailsLabel: string;
+    roleSummary: string;
+    locationDisplay: string;
+    whatsappCta: string;
+    linkedinLabel: string;
+    instagramLabel: string;
+    availabilityHeadline: string;
+    availabilityItems: string[];
+    formEyebrow: string;
+    formHeading: string;
+    responseNote: string;
+    fullNameLabel: string;
+    fullNamePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    subjectLabel: string;
+    subjectPlaceholder: string;
+    inquiryTypeLabel: string;
+    inquiryTypeLabels: Record<string, string>;
+    messageLabel: string;
+    messagePlaceholder: string;
+    sendingLabel: string;
+    sendLabel: string;
+    validationSummaryError: string;
+    validationErrors: {
+      fullName: string;
+      email: string;
+      subject: string;
+      inquiryType: string;
+      message: string;
+    };
+    deliveredSuccessPrefix: string;
+    deliveredSuccessMiddle: string;
+    mailtoFallbackTitle: string;
+    mailtoFallbackMessage: string;
+    openEmailDraftPrefix: string;
+    copyDraftLabel: string;
+    copiedLabel: string;
+    submitErrorMessage: string;
+    networkErrorMessage: string;
+    directSendErrorPrefix: string;
   };
 }

@@ -22,7 +22,6 @@ import {
 import { InstagramIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
-  AVAILABILITY_STATUS,
   CONTACT_PROFILE,
   INQUIRY_TYPE_OPTIONS,
   validateContactPayload,
@@ -38,6 +37,7 @@ interface SubmissionFeedback {
 
 export function ConnectFooter() {
   const { t } = useLanguage();
+  const ct = t.connect;
   const [formState, setFormState] = useState<ContactFormPayload>({
     fullName: "",
     email: "",
@@ -67,14 +67,24 @@ export function ConnectFooter() {
     }
   };
 
+  const localizeFieldErrors = (errors: ContactFormErrors): ContactFormErrors => {
+    const localized: ContactFormErrors = {};
+    if (errors.fullName) localized.fullName = ct.validationErrors.fullName;
+    if (errors.email) localized.email = ct.validationErrors.email;
+    if (errors.subject) localized.subject = ct.validationErrors.subject;
+    if (errors.inquiryType) localized.inquiryType = ct.validationErrors.inquiryType;
+    if (errors.message) localized.message = ct.validationErrors.message;
+    return localized;
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const { isValid, fieldErrors: errors } = validateContactPayload(formState);
     if (!isValid) {
-      setFieldErrors(errors);
+      setFieldErrors(localizeFieldErrors(errors));
       setFeedback({
         status: "error",
-        message: "Please fix the highlighted required fields before submitting.",
+        message: ct.validationSummaryError,
       });
       return;
     }
@@ -98,15 +108,14 @@ export function ConnectFooter() {
       };
 
       if (data.fieldErrors) {
-        setFieldErrors(data.fieldErrors);
+        setFieldErrors(localizeFieldErrors(data.fieldErrors));
       }
 
       if (response.ok && data.ok && data.mode === "delivered") {
         setFeedback({
           status: "delivered",
           message:
-            data.message ||
-            `Thank you, ${formState.fullName}! Your message has been delivered to ${CONTACT_PROFILE.name}.`,
+            `${ct.deliveredSuccessPrefix} ${formState.fullName}${ct.deliveredSuccessMiddle} ${CONTACT_PROFILE.name}.`,
         });
         setFormState({
           fullName: "",
@@ -118,25 +127,20 @@ export function ConnectFooter() {
       } else if (data.mode === "mailto_fallback" && data.mailtoUrl) {
         setFeedback({
           status: "mailto_fallback",
-          message:
-            data.message ||
-            "Direct server email delivery is not configured in environment variables yet. Open the pre-filled email draft below to send directly via your email client.",
+          message: ct.mailtoFallbackMessage,
           mailtoUrl: data.mailtoUrl,
         });
       } else {
         setFeedback({
           status: "error",
-          message:
-            data.message ||
-            "We could not submit the inquiry right now. Please try emailing directly below.",
+          message: ct.submitErrorMessage,
           mailtoUrl: data.mailtoUrl,
         });
       }
     } catch {
       setFeedback({
         status: "error",
-        message:
-          "Network error while sending inquiry. Please use the Email Me or WhatsApp Me buttons directly.",
+        message: ct.networkErrorMessage,
       });
     } finally {
       setIsSubmitting(false);
@@ -180,13 +184,13 @@ export function ConnectFooter() {
             {t.connect.eyebrow}
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-            Have a Project{" "}
+            {ct.headingPrefix}{" "}
             <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
-              in Mind?
+              {ct.headingHighlight}
             </span>
           </h2>
           <p className="mt-3 text-lg font-medium text-slate-600 dark:text-slate-300">
-            {t.connect.subheading}
+            {ct.subheading}
           </p>
         </motion.div>
 
@@ -213,13 +217,13 @@ export function ConnectFooter() {
 
               <div className="relative z-10">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
-                  Direct Contact Details
+                  {ct.directDetailsLabel}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
                   {CONTACT_PROFILE.name}
                 </h3>
                 <p className="mt-1 text-xs font-medium text-blue-200/85">
-                  {CONTACT_PROFILE.role}
+                  {ct.roleSummary}
                 </p>
 
                 {/* Contact Info Rows */}
@@ -252,7 +256,7 @@ export function ConnectFooter() {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-purple-300">
                       <MapPin className="h-4 w-4" />
                     </span>
-                    <span className="text-xs sm:text-sm">{CONTACT_PROFILE.location}</span>
+                    <span className="text-xs sm:text-sm">{ct.locationDisplay}</span>
                   </div>
                 </div>
 
@@ -265,7 +269,7 @@ export function ConnectFooter() {
                     className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-3.5 py-3 text-xs font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:-translate-y-0.5 hover:brightness-110"
                   >
                     <Mail className="h-4 w-4 shrink-0" />
-                    <span>Email Me</span>
+                    <span>{ct.emailCta}</span>
                   </a>
 
                   <a
@@ -275,7 +279,7 @@ export function ConnectFooter() {
                     className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 px-3.5 py-3 text-xs font-semibold text-white shadow-lg shadow-emerald-950/30 transition hover:-translate-y-0.5 hover:brightness-110"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>WhatsApp Me</span>
+                    <span>{ct.whatsappCta}</span>
                   </a>
 
                   <a
@@ -285,7 +289,7 @@ export function ConnectFooter() {
                     className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-white/15"
                   >
                     <LinkedInIcon className="h-4 w-4 shrink-0 text-sky-300" />
-                    <span>LinkedIn</span>
+                    <span>{ct.linkedinLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-75" />
                   </a>
 
@@ -296,7 +300,7 @@ export function ConnectFooter() {
                     className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-purple-300/60 hover:bg-white/15"
                   >
                     <InstagramIcon className="h-4 w-4 shrink-0 text-fuchsia-300" />
-                    <span>Instagram</span>
+                    <span>{ct.instagramLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-75" />
                   </a>
                 </div>
@@ -312,13 +316,13 @@ export function ConnectFooter() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  {AVAILABILITY_STATUS.headline}
+                  {ct.availabilityHeadline}
                 </span>
                 <BriefcaseBusiness className="h-4 w-4 text-blue-600 dark:text-cyan-300" />
               </div>
 
               <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-                {AVAILABILITY_STATUS.items.map((item) => (
+                {ct.availabilityItems.map((item) => (
                   <li
                     key={item}
                     className="flex items-center gap-2.5 rounded-xl border border-slate-900/8 dark:border-white/10 bg-slate-50/90 dark:bg-[#060d23]/80 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"
@@ -348,14 +352,14 @@ export function ConnectFooter() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-600 dark:text-cyan-300">
-                    Send a Message
+                    {ct.formEyebrow}
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                    Start a Conversation
+                    {ct.formHeading}
                   </h3>
                 </div>
                 <span className="rounded-full border border-slate-900/10 dark:border-white/15 bg-slate-100/80 dark:bg-white/5 px-3 py-1 font-mono text-[10px] text-slate-600 dark:text-slate-300">
-                  Response via Email / WhatsApp
+                  {ct.responseNote}
                 </span>
               </div>
 
@@ -367,7 +371,7 @@ export function ConnectFooter() {
                       htmlFor="contact-fullName"
                       className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
                     >
-                      Full Name <span className="text-rose-500">*</span>
+                      {ct.fullNameLabel} <span className="text-rose-500">*</span>
                     </label>
                     <input
                       id="contact-fullName"
@@ -376,7 +380,7 @@ export function ConnectFooter() {
                       required
                       value={formState.fullName}
                       onChange={(e) => handleFieldChange("fullName", e.target.value)}
-                      placeholder="Your full name"
+                      placeholder={ct.fullNamePlaceholder}
                       aria-invalid={Boolean(fieldErrors.fullName)}
                       aria-describedby={fieldErrors.fullName ? "error-fullName" : undefined}
                       className={`mt-1.5 w-full rounded-xl border bg-slate-50/90 dark:bg-[#050b1f]/90 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition ${
@@ -398,7 +402,7 @@ export function ConnectFooter() {
                       htmlFor="contact-email"
                       className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
                     >
-                      Email Address <span className="text-rose-500">*</span>
+                      {ct.emailLabel} <span className="text-rose-500">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -407,7 +411,7 @@ export function ConnectFooter() {
                       required
                       value={formState.email}
                       onChange={(e) => handleFieldChange("email", e.target.value)}
-                      placeholder="you@company.com"
+                      placeholder={ct.emailPlaceholder}
                       aria-invalid={Boolean(fieldErrors.email)}
                       aria-describedby={fieldErrors.email ? "error-email" : undefined}
                       className={`mt-1.5 w-full rounded-xl border bg-slate-50/90 dark:bg-[#050b1f]/90 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition ${
@@ -431,7 +435,7 @@ export function ConnectFooter() {
                       htmlFor="contact-subject"
                       className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
                     >
-                      Subject <span className="text-rose-500">*</span>
+                      {ct.subjectLabel} <span className="text-rose-500">*</span>
                     </label>
                     <input
                       id="contact-subject"
@@ -440,7 +444,7 @@ export function ConnectFooter() {
                       required
                       value={formState.subject}
                       onChange={(e) => handleFieldChange("subject", e.target.value)}
-                      placeholder="Brief topic or project scope"
+                      placeholder={ct.subjectPlaceholder}
                       aria-invalid={Boolean(fieldErrors.subject)}
                       aria-describedby={fieldErrors.subject ? "error-subject" : undefined}
                       className={`mt-1.5 w-full rounded-xl border bg-slate-50/90 dark:bg-[#050b1f]/90 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition ${
@@ -462,7 +466,7 @@ export function ConnectFooter() {
                       htmlFor="contact-inquiryType"
                       className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
                     >
-                      Inquiry Type <span className="text-rose-500">*</span>
+                      {ct.inquiryTypeLabel} <span className="text-rose-500">*</span>
                     </label>
                     <select
                       id="contact-inquiryType"
@@ -473,7 +477,7 @@ export function ConnectFooter() {
                     >
                       {INQUIRY_TYPE_OPTIONS.map((option) => (
                         <option key={option} value={option}>
-                          {option}
+                          {ct.inquiryTypeLabels[option] ?? option}
                         </option>
                       ))}
                     </select>
@@ -486,7 +490,7 @@ export function ConnectFooter() {
                     htmlFor="contact-message"
                     className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200"
                   >
-                    Message <span className="text-rose-500">*</span>
+                    {ct.messageLabel} <span className="text-rose-500">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -495,7 +499,7 @@ export function ConnectFooter() {
                     required
                     value={formState.message}
                     onChange={(e) => handleFieldChange("message", e.target.value)}
-                    placeholder="Share your goals, timeline, mobile platform scope, or collaboration idea..."
+                    placeholder={ct.messagePlaceholder}
                     aria-invalid={Boolean(fieldErrors.message)}
                     aria-describedby={fieldErrors.message ? "error-message" : undefined}
                     className={`mt-1.5 w-full resize-y rounded-xl border bg-slate-50/90 dark:bg-[#050b1f]/90 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 transition ${
@@ -540,7 +544,7 @@ export function ConnectFooter() {
                         <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-300" />
                         <div className="space-y-2.5">
                           <p className="font-semibold">
-                            Email App Draft Ready (No Server Email Key Configured Yet)
+                            {ct.mailtoFallbackTitle}
                           </p>
                           <p className="text-xs leading-relaxed opacity-90">
                             {feedback.message}
@@ -552,7 +556,7 @@ export function ConnectFooter() {
                                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:brightness-110"
                               >
                                 <Mail className="h-3.5 w-3.5" />
-                                <span>Open Email Draft ({CONTACT_PROFILE.email})</span>
+                                <span>{ct.openEmailDraftPrefix} ({CONTACT_PROFILE.email})</span>
                               </a>
                             )}
                             <button
@@ -563,12 +567,12 @@ export function ConnectFooter() {
                               {copiedSummary ? (
                                 <>
                                   <Check className="h-3.5 w-3.5 text-emerald-500" />
-                                  <span>Copied</span>
+                                  <span>{ct.copiedLabel}</span>
                                 </>
                               ) : (
                                 <>
                                   <Copy className="h-3.5 w-3.5" />
-                                  <span>Copy Draft</span>
+                                  <span>{ct.copyDraftLabel}</span>
                                 </>
                               )}
                             </button>
@@ -597,7 +601,7 @@ export function ConnectFooter() {
                           className="ml-8 inline-flex w-fit items-center gap-1.5 font-mono text-xs font-semibold underline"
                         >
                           <Mail className="h-3.5 w-3.5" />
-                          Send directly to {CONTACT_PROFILE.email}
+                          {ct.directSendErrorPrefix} {CONTACT_PROFILE.email}
                         </a>
                       )}
                     </motion.div>
@@ -612,12 +616,12 @@ export function ConnectFooter() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Sending Inquiry...</span>
+                      <span>{ct.sendingLabel}</span>
                     </>
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      <span>Send Inquiry</span>
+                      <span>{ct.sendLabel}</span>
                     </>
                   )}
                 </button>

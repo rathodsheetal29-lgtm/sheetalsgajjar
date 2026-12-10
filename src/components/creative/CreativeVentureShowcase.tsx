@@ -27,6 +27,8 @@ import {
   LifestyleHorizonArtwork,
   ViewfinderTimelineArtwork,
 } from "@/components/icons/CreativeVisuals";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { CREATIVE_VENTURE_ICONS } from "@/components/creative/CreativeVentureCard";
 
 const SHOWCASE_LINK_ICONS = {
   youtube: YouTubeIcon,
@@ -34,7 +36,6 @@ const SHOWCASE_LINK_ICONS = {
   website: Globe,
   email: Mail,
 } as const;
-import { CREATIVE_VENTURE_ICONS } from "@/components/creative/CreativeVentureCard";
 import type {
   CreativePassionItem,
   CreativeVentureId,
@@ -71,6 +72,8 @@ export function CreativeVentureShowcase({
   backLabel,
   watchLabel,
 }: CreativeVentureShowcaseProps) {
+  const { t } = useLanguage();
+  const cw = t.creativeWorld;
   const Icon = CREATIVE_VENTURE_ICONS[venture.iconKey];
   const currentIdx = allVentures.findIndex((v) => v.id === venture.id);
   const prevVenture = allVentures[(currentIdx - 1 + allVentures.length) % allVentures.length];
@@ -100,7 +103,7 @@ export function CreativeVentureShowcase({
           <button
             type="button"
             onClick={() => onSelectVenture(prevVenture.id)}
-            aria-label={`Previous: ${prevVenture.shortTitle}`}
+            aria-label={`${cw.previousLabel}: ${prevVenture.shortTitle}`}
             className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/75 dark:bg-white/5 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300 transition hover:border-purple-400/50"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -109,7 +112,7 @@ export function CreativeVentureShowcase({
           <button
             type="button"
             onClick={() => onSelectVenture(nextVenture.id)}
-            aria-label={`Next: ${nextVenture.shortTitle}`}
+            aria-label={`${cw.nextLabel}: ${nextVenture.shortTitle}`}
             className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/75 dark:bg-white/5 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300 transition hover:border-purple-400/50"
           >
             <span className="hidden sm:inline">{nextVenture.shortTitle}</span>
@@ -205,7 +208,7 @@ export function CreativeVentureShowcase({
                   ))}
                 </div>
                 <span className="mt-3 block font-mono text-[10px] uppercase tracking-widest text-amber-200">
-                  Original Animated Cast
+                  {cw.originalCastLabel}
                 </span>
               </div>
             )}
@@ -215,7 +218,7 @@ export function CreativeVentureShowcase({
                   <AnimatedAudioBars />
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-fuchsia-200">
-                  Suno &amp; Original Lyrics
+                  {cw.sunoLyricsLabel}
                 </span>
               </div>
             )}
@@ -231,10 +234,10 @@ export function CreativeVentureShowcase({
         <div className="rounded-[1.75rem] border border-slate-900/10 dark:border-white/10 bg-white/80 dark:bg-[#08122f]/80 p-6 sm:p-8 shadow-lg backdrop-blur-xl">
           <div className="mb-5">
             <p className="font-mono text-[11px] uppercase tracking-widest text-purple-600 dark:text-fuchsia-300">
-              Character Universe
+              {cw.characterUniverseEyebrow}
             </p>
             <h4 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Meet Rishi, Mom &amp; The Magic Bag
+              {cw.characterUniverseHeading}
             </h4>
           </div>
 
@@ -297,10 +300,10 @@ export function CreativeVentureShowcase({
         <div className="rounded-[1.75rem] border border-slate-900/10 dark:border-white/10 bg-white/80 dark:bg-[#08122f]/80 p-6 sm:p-8 shadow-lg backdrop-blur-xl">
           <div className="mb-5">
             <p className="font-mono text-[11px] uppercase tracking-widest text-rose-600 dark:text-cyan-300">
-              Verified Episodes &amp; Releases
+              {cw.verifiedEpisodesEyebrow}
             </p>
             <h4 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Watch on YouTube
+              {cw.watchOnYouTubeHeading}
             </h4>
           </div>
 

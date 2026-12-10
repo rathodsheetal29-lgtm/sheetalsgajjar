@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Award, Camera, Sparkles, X, ZoomIn } from "lucide-react";
-import { SPECIAL_MOMENTS_PHOTOS } from "@/data/achievementsData";
+import { getLocalizedSpecialMoments } from "@/data/locales/achievementsTranslations";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { SpecialMomentPhoto } from "@/types/portfolio";
 
 export function SpecialMomentsSection() {
+  const { locale, t } = useLanguage();
+  const photos = getLocalizedSpecialMoments(locale);
   const [lightboxPhoto, setLightboxPhoto] = useState<SpecialMomentPhoto | null>(null);
 
   useEffect(() => {
@@ -43,28 +46,28 @@ export function SpecialMomentsSection() {
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-purple-500/25 bg-purple-500/10 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.2em] text-purple-700 dark:text-cyan-300">
               <Camera className="h-3.5 w-3.5 text-amber-500" />
-              Cherished Milestones
+              {t.moments.eyebrow}
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              Moments That Made My{" "}
+              {t.moments.headingPrefix}{" "}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                Journey Special
+                {t.moments.headingHighlight}
               </span>
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Unforgettable real-life milestones of appreciation, celebration, and shared pride along my career at Albiorix Technology.
+              {t.moments.subheading}
             </p>
           </div>
 
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/80 dark:bg-white/5 px-4 py-1.5 font-mono text-xs text-slate-700 dark:text-slate-200">
             <Award className="h-3.5 w-3.5 text-amber-500" />
-            Authentic Gallery · 2 Milestones
+            {t.moments.galleryBadge}
           </span>
         </motion.div>
 
         {/* Two Large Responsive Gallery Cards */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {SPECIAL_MOMENTS_PHOTOS.map((photo, idx) => (
+          {photos.map((photo, idx) => (
             <motion.article
               key={photo.id}
               initial={{ opacity: 0, y: 24 }}
@@ -82,7 +85,7 @@ export function SpecialMomentsSection() {
               <button
                 type="button"
                 onClick={() => setLightboxPhoto(photo)}
-                aria-label={`View full photograph: ${photo.title}`}
+                aria-label={`${t.moments.viewPhotoAriaPrefix} ${photo.title}`}
                 className="relative w-full overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10 bg-[#04091a] focus:outline-none focus:ring-2 focus:ring-cyan-400"
               >
                 <Image
@@ -90,12 +93,13 @@ export function SpecialMomentsSection() {
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
+                  loading="lazy"
                   sizes="(max-width: 1024px) 94vw, 590px"
                   className="h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                 />
                 <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/75 px-3 py-1 font-mono text-[11px] font-medium text-cyan-200 backdrop-blur-md transition group-hover:bg-blue-600/85 group-hover:text-white">
                   <ZoomIn className="h-3.5 w-3.5" />
-                  <span>View Full Photo</span>
+                  <span>{t.moments.viewFullPhotoLabel}</span>
                 </span>
               </button>
 
@@ -146,7 +150,7 @@ export function SpecialMomentsSection() {
               <button
                 type="button"
                 onClick={() => setLightboxPhoto(null)}
-                aria-label="Close photograph viewer"
+                aria-label={t.moments.closeLightboxLabel}
                 className="sticky float-right top-0 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-900/90 text-white hover:bg-white/20"
               >
                 <X className="h-4 w-4" />

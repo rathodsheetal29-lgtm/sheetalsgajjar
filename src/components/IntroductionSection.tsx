@@ -77,7 +77,7 @@ export function IntroductionSection() {
                   title={t.intro.photoTitle}
                   subtitle={t.intro.photoSubtitle}
                   hint={t.intro.photoHint}
-                  badgeLeft="ABOUT · PORTRAIT"
+                  badgeLeft={t.intro.portraitBadgeLeft}
                   badgeRight="SG"
                   footerLeft={t.intro.routeOrigin}
                   footerRight={t.intro.routeDestination}
@@ -94,10 +94,10 @@ export function IntroductionSection() {
               <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300">
                 <span className="inline-flex items-center gap-1.5">
                   <Compass className="h-3.5 w-3.5 text-purple-500" />
-                  Surat → Ahmedabad
+                  {t.intro.routeCardTitle}
                 </span>
                 <span className="rounded-full bg-purple-500/10 px-2.5 py-0.5 text-purple-700 dark:text-purple-300">
-                  Gujarat, IN
+                  {t.intro.routeStateLabel}
                 </span>
               </div>
 

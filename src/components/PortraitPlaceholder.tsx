@@ -75,7 +75,7 @@ export function PortraitPlaceholder({
               <span className="absolute -inset-2 rounded-full border border-dashed border-purple-400/30 animate-orbit-slow" />
             </div>
 
-            <h3 className="mt-5 text-base font-semibold text-slate-900 dark:text-white">{title}</h3>
+            <p className="mt-5 text-base font-semibold text-slate-900 dark:text-white">{title}</p>
             <p className="mt-1 text-xs font-medium text-blue-700 dark:text-blue-300">{subtitle}</p>
             <p className="mt-2 max-w-[235px] font-mono text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               {hint}

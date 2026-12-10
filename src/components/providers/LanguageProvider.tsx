@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
-import { TRANSLATIONS } from "@/data/translations";
+import { getSafeTranslations } from "@/data/translations";
 import type { Locale, SiteTranslations } from "@/types/portfolio";
 
 interface LanguageContextValue {
@@ -41,10 +41,12 @@ function subscribeLocale(onStoreChange: () => void) {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const locale = useSyncExternalStore(subscribeLocale, getLocaleSnapshot, getServerLocaleSnapshot);
+  const translations = getSafeTranslations(locale);
 
   useEffect(() => {
     document.documentElement.lang = locale;
-  }, [locale]);
+    document.title = translations.metaTitle;
+  }, [locale, translations.metaTitle]);
 
   const setLocale = useCallback((nextLocale: Locale) => {
     window.localStorage.setItem(STORAGE_KEY, nextLocale);
@@ -57,7 +59,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       value={{
         locale,
         setLocale,
-        t: TRANSLATIONS[locale],
+        t: translations,
       }}
     >
       {children}

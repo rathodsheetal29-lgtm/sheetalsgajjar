@@ -2,12 +2,15 @@
 
 import { motion } from "framer-motion";
 import { Compass, Film, ShieldCheck, Smartphone, Sparkles, UtensilsCrossed } from "lucide-react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function KidsProProductArtwork() {
+  const { t } = useLanguage();
+  const art = t.creativeWorld.artwork;
   const modules = [
-    { code: "ABC", label: "Early Words", color: "from-sky-400 to-blue-500" },
-    { code: "123", label: "Fun Numbers", color: "from-amber-400 to-orange-500" },
-    { code: "★", label: "Shapes & Play", color: "from-emerald-400 to-teal-500" },
+    { code: "ABC", label: art.earlyWords, color: "from-sky-400 to-blue-500" },
+    { code: "123", label: art.funNumbers, color: "from-amber-400 to-orange-500" },
+    { code: "★", label: art.shapesPlay, color: "from-emerald-400 to-teal-500" },
   ];
 
   return (
@@ -15,11 +18,11 @@ export function KidsProProductArtwork() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-sky-200">
           <Smartphone className="h-3 w-3 text-cyan-300" />
-          KidsPro App · Concept UI
+          {art.kidsProAppBadge}
         </span>
         <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
           <ShieldCheck className="h-3 w-3" />
-          Kid-Safe Design
+          {art.kidSafeBadge}
         </span>
       </div>
 
@@ -66,16 +69,19 @@ export function AnimatedAudioBars() {
 }
 
 export function AiStudioCanvasArtwork() {
+  const { t } = useLanguage();
+  const art = t.creativeWorld.artwork;
+
   return (
     <div className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#071436] via-[#0c1d4c] to-[#1f124d] p-4 shadow-inner">
       <div className="flex items-center justify-between gap-3">
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-200">
             <Sparkles className="h-3 w-3 text-amber-300" />
-            Prompt -&gt; Scene -&gt; Story
+            {art.aiPromptFlow}
           </span>
           <p className="font-mono text-[11px] text-slate-300">
-            Generative pipelines for visuals, kids animation &amp; reels
+            {art.aiPipelineSub}
           </p>
         </div>
 
@@ -98,17 +104,20 @@ export function AiStudioCanvasArtwork() {
 }
 
 export function ViewfinderTimelineArtwork() {
+  const { t } = useLanguage();
+  const art = t.creativeWorld.artwork;
+
   return (
     <div className="relative overflow-hidden rounded-2xl border border-sky-400/25 bg-gradient-to-br from-[#06122f] via-[#0b1b44] to-[#17123d] p-4 shadow-inner">
       {/* Camera Corner Reticles */}
       <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-sky-200/85">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
-          REC · 24FPS · VISUAL CUT
+          {art.recStatus}
         </span>
         <span className="inline-flex items-center gap-1 text-cyan-300">
           <Film className="h-3.5 w-3.5" />
-          TIMELINE
+          {art.timelineBadge}
         </span>
       </div>
 
@@ -130,15 +139,18 @@ export function ViewfinderTimelineArtwork() {
 }
 
 export function LifestyleHorizonArtwork() {
+  const { t } = useLanguage();
+  const art = t.creativeWorld.artwork;
+
   return (
     <div className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-r from-[#071f2e] via-[#0a1d42] to-[#27153d] p-4 shadow-inner">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-emerald-100">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-emerald-200">
-            <Compass className="h-3 w-3" /> Highways &amp; Trips
+            <Compass className="h-3 w-3" /> {art.highwaysLabel}
           </span>
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-amber-200">
-            <UtensilsCrossed className="h-3 w-3" /> Kitchen Craft
+            <UtensilsCrossed className="h-3 w-3" /> {art.kitchenLabel}
           </span>
         </div>
 

@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Award,
   BadgeCheck,
@@ -22,12 +20,13 @@ import {
   ZoomIn,
 } from "lucide-react";
 import {
-  ACHIEVEMENT_COUNTERS,
-  AI_TECH_CERTIFICATIONS,
-  PROFESSIONAL_CERTIFICATIONS,
-} from "@/data/achievementsData";
+  getLocalizedAchievementCounters,
+  getLocalizedCertifications,
+} from "@/data/locales/achievementsTranslations";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type {
   AchievementCounterItem,
+  LocalizedAchievementsTranslations,
   PortfolioCertificationItem,
 } from "@/types/portfolio";
 
@@ -58,34 +57,51 @@ function AchievementCounterValue({ item }: { item: AchievementCounterItem }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const state = { primary: 0, start: 0 };
-    const ctx = gsap.context(() => {
-      gsap.to(state, {
-        primary: item.target,
-        start: item.rangeStart ?? 0,
-        duration: 1.35,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          once: true,
-        },
-        onStart: () => {
-          setPrimaryVal(0);
-          if (item.rangeStart !== undefined) setRangeVal(0);
-        },
-        onUpdate: () => {
-          setPrimaryVal(Math.round(state.primary));
-          if (item.rangeStart !== undefined) setRangeVal(Math.round(state.start));
-        },
-      });
-    }, ref);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+
+        Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+          ([{ default: gsap }, { ScrollTrigger }]) => {
+            if (cancelled || !ref.current) return;
+            gsap.registerPlugin(ScrollTrigger);
+            const state = { primary: 0, start: 0 };
+            const ctx = gsap.context(() => {
+              gsap.to(state, {
+                primary: item.target,
+                start: item.rangeStart ?? 0,
+                duration: 1.35,
+                ease: "power3.out",
+                onStart: () => {
+                  setPrimaryVal(0);
+                  if (item.rangeStart !== undefined) setRangeVal(0);
+                },
+                onUpdate: () => {
+                  setPrimaryVal(Math.round(state.primary));
+                  if (item.rangeStart !== undefined) setRangeVal(Math.round(state.start));
+                },
+              });
+            }, ref);
+            revertCtx = () => ctx.revert();
+          }
+        );
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      revertCtx?.();
+    };
   }, [item.rangeStart, item.target]);
 
   return (
@@ -110,6 +126,7 @@ function AchievementCounterValue({ item }: { item: AchievementCounterItem }) {
 interface CertificationBadgeCardProps {
   cert: PortfolioCertificationItem;
   uploadedPreviewUrl: string | null;
+  labels: LocalizedAchievementsTranslations;
   onUploadFile: (certId: string, file: File) => void;
   onClearUpload: (certId: string) => void;
   onOpenPreview: (cert: PortfolioCertificationItem, src: string) => void;
@@ -118,6 +135,7 @@ interface CertificationBadgeCardProps {
 function CertificationBadgeCard({
   cert,
   uploadedPreviewUrl,
+  labels,
   onUploadFile,
   onClearUpload,
   onOpenPreview,
@@ -179,7 +197,7 @@ function CertificationBadgeCard({
                 : "border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-300"
             }`}
           >
-            {isAi ? "AI & Tech" : "Leadership"}
+            {isAi ? labels.badgeAi : labels.badgeLeadership}
           </span>
         </div>
 
@@ -194,17 +212,17 @@ function CertificationBadgeCard({
         {/* Editable Metadata Slots — zero fabricated authorities/dates/IDs */}
         <div className="mt-4 space-y-1 rounded-xl border border-slate-900/8 dark:border-white/10 bg-slate-50/85 dark:bg-[#060d23]/80 px-3 py-2.5 font-mono text-[10px]">
           <div className="flex justify-between gap-2 text-slate-600 dark:text-slate-300">
-            <span className="text-slate-400 dark:text-slate-500">Issuer:</span>
+            <span className="text-slate-400 dark:text-slate-500">{labels.issuerLabel}</span>
             <span className="truncate font-medium">
-              {cert.issuer ?? "[Editable in achievementsData.ts]"}
+              {cert.issuer ?? labels.editableIssuerPlaceholder}
             </span>
           </div>
           <div className="flex justify-between gap-2 text-slate-600 dark:text-slate-300">
-            <span className="text-slate-400 dark:text-slate-500">Date / ID:</span>
+            <span className="text-slate-400 dark:text-slate-500">{labels.dateIdLabel}</span>
             <span className="truncate font-medium">
               {cert.issueDate || cert.credentialId
                 ? [cert.issueDate, cert.credentialId].filter(Boolean).join(" · ")
-                : "[Editable Date / Credential ID]"}
+                : labels.editableDatePlaceholder}
             </span>
           </div>
         </div>
@@ -217,7 +235,7 @@ function CertificationBadgeCard({
           type="file"
           accept="image/*"
           onChange={handleFileChange}
-          aria-label={`Upload certificate image for ${cert.title}`}
+          aria-label={`${labels.uploadAriaPrefix} ${cert.title}`}
           className="sr-only"
         />
 
@@ -238,7 +256,7 @@ function CertificationBadgeCard({
               />
               <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-cyan-200">
                 <ZoomIn className="h-3 w-3" />
-                Preview
+                {labels.previewBadge}
               </span>
             </button>
 
@@ -249,7 +267,7 @@ function CertificationBadgeCard({
                 className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-blue-600 dark:text-cyan-300 hover:underline"
               >
                 <Upload className="h-3 w-3" />
-                Replace Certificate
+                {labels.replaceCertCta}
               </button>
               {uploadedPreviewUrl && (
                 <button
@@ -257,7 +275,7 @@ function CertificationBadgeCard({
                   onClick={() => onClearUpload(cert.id)}
                   className="font-mono text-[10px] text-rose-500 hover:underline"
                 >
-                  Clear Preview
+                  {labels.clearPreviewCta}
                 </button>
               )}
             </div>
@@ -269,7 +287,7 @@ function CertificationBadgeCard({
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-500/35 bg-blue-500/5 px-3 py-2.5 font-mono text-[11px] font-semibold text-blue-700 dark:border-cyan-400/30 dark:bg-cyan-500/5 dark:text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/10"
           >
             <Upload className="h-3.5 w-3.5" />
-            <span>Upload / Preview Certificate</span>
+            <span>{labels.uploadPreviewCta}</span>
           </button>
         )}
       </div>
@@ -278,6 +296,12 @@ function CertificationBadgeCard({
 }
 
 export function CertificationsSection() {
+  const { locale, t } = useLanguage();
+  const counters = getLocalizedAchievementCounters(locale);
+  const professionalCerts = getLocalizedCertifications(locale, "professional");
+  const aiTechCerts = getLocalizedCertifications(locale, "ai-tech");
+  const labels = t.achievements;
+
   const [uploadedCerts, setUploadedCerts] = useState<Record<string, string>>({});
   const [previewModal, setPreviewModal] = useState<{
     cert: PortfolioCertificationItem;
@@ -332,22 +356,22 @@ export function CertificationsSection() {
         >
           <p className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.2em] text-blue-700 dark:border-cyan-400/25 dark:bg-cyan-500/10 dark:text-cyan-300">
             <Sparkles className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
-            Achievements &amp; Credentials
+            {labels.eyebrow}
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-            Achievements, Certifications{" "}
+            {labels.headingPrefix}{" "}
             <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-purple-500 bg-clip-text text-transparent">
-              &amp; Recognition
+              {labels.headingHighlight}
             </span>
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-            Proven delivery leadership metrics alongside formal Scrum, project management, and generative AI learning credentials.
+            {labels.subheading}
           </p>
         </motion.div>
 
         {/* 1. Career Achievements — Animated Counters */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ACHIEVEMENT_COUNTERS.map((item, idx) => {
+          {counters.map((item, idx) => {
             const Icon = COUNTER_ICONS[idx % COUNTER_ICONS.length];
             const accentClass = COUNTER_ACCENTS[item.accent];
 
@@ -396,23 +420,24 @@ export function CertificationsSection() {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-600 dark:text-cyan-300">
-                01 · Leadership &amp; Agile Delivery
+                {labels.professionalEyebrow}
               </p>
               <h3 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                Professional Certifications
+                {labels.professionalHeading}
               </h3>
             </div>
             <span className="rounded-full border border-slate-900/10 dark:border-white/15 bg-white/75 dark:bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">
-              {PROFESSIONAL_CERTIFICATIONS.length} Credentials
+              {professionalCerts.length} {labels.credentialsCountLabel}
             </span>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {PROFESSIONAL_CERTIFICATIONS.map((cert) => (
+            {professionalCerts.map((cert) => (
               <CertificationBadgeCard
                 key={cert.id}
                 cert={cert}
                 uploadedPreviewUrl={uploadedCerts[cert.id] ?? null}
+                labels={labels}
                 onUploadFile={handleUploadFile}
                 onClearUpload={handleClearUpload}
                 onOpenPreview={(c, src) => setPreviewModal({ cert: c, src })}
@@ -426,23 +451,24 @@ export function CertificationsSection() {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-purple-600 dark:text-purple-300">
-                02 · Generative AI &amp; Prompt Engineering
+                {labels.aiEyebrow}
               </p>
               <h3 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                AI &amp; Technology Certifications
+                {labels.aiHeading}
               </h3>
             </div>
             <span className="rounded-full border border-slate-900/10 dark:border-white/15 bg-white/75 dark:bg-white/5 px-3 py-1 font-mono text-[11px] text-slate-600 dark:text-slate-300">
-              {AI_TECH_CERTIFICATIONS.length} Credentials
+              {aiTechCerts.length} {labels.credentialsCountLabel}
             </span>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {AI_TECH_CERTIFICATIONS.map((cert) => (
+            {aiTechCerts.map((cert) => (
               <CertificationBadgeCard
                 key={cert.id}
                 cert={cert}
                 uploadedPreviewUrl={uploadedCerts[cert.id] ?? null}
+                labels={labels}
                 onUploadFile={handleUploadFile}
                 onClearUpload={handleClearUpload}
                 onOpenPreview={(c, src) => setPreviewModal({ cert: c, src })}
@@ -475,14 +501,14 @@ export function CertificationsSection() {
               <button
                 type="button"
                 onClick={() => setPreviewModal(null)}
-                aria-label="Close certificate preview"
+                aria-label={labels.modalCloseLabel}
                 className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20"
               >
                 <X className="h-4 w-4" />
               </button>
 
               <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-300">
-                Certificate Preview
+                {labels.modalEyebrow}
               </p>
               <h4
                 id="certificate-preview-title"
@@ -506,9 +532,9 @@ export function CertificationsSection() {
                 <p className="mt-3 flex items-center gap-2 rounded-xl border border-dashed border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2.5 font-mono text-[11px] text-cyan-200">
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                   <span>
-                    Local preview active. To save permanently, copy the image into{" "}
-                    <code>public/images/certificates/</code> and set{" "}
-                    <code>certificateImageSrc</code> in <code>src/data/achievementsData.ts</code>.
+                    {labels.modalLocalNotePrefix} <code>public/images/certificates/</code>{" "}
+                    {labels.modalLocalNoteMiddle} <code>certificateImageSrc</code>{" "}
+                    {labels.modalLocalNoteSuffix}
                   </span>
                 </p>
               )}

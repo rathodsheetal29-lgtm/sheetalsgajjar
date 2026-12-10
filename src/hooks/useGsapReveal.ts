@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface UseGsapRevealOptions {
   selector: string;
@@ -17,29 +15,49 @@ export function useGsapReveal(
   { selector, y = 26, duration = 0.7, stagger = 0.09, start = "top 82%" }: UseGsapRevealOptions
 ) {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(selector, {
-          y,
-          opacity: 0,
-          duration,
-          stagger,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start,
-            once: true,
-          },
-        });
-      });
-    }, containerRef);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+
+        Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+          ([{ default: gsap }, { ScrollTrigger }]) => {
+            if (cancelled || !containerRef.current) return;
+            gsap.registerPlugin(ScrollTrigger);
+            const ctx = gsap.context(() => {
+              gsap.from(selector, {
+                y,
+                opacity: 0,
+                duration,
+                stagger,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: containerRef.current,
+                  start,
+                  once: true,
+                },
+              });
+            }, containerRef);
+            revertCtx = () => ctx.revert();
+          }
+        );
+      },
+      { rootMargin: "150px 0px" }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      revertCtx?.();
+    };
   }, [containerRef, duration, selector, stagger, start, y]);
 }

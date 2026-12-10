@@ -70,7 +70,7 @@ export function SocialMediaSection() {
                     {profile.handle}
                   </p>
                   <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {profile.tagline}
+                    {t.social.taglines[profile.id] ?? profile.tagline}
                   </p>
                 </div>
 

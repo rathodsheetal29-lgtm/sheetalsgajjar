@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award, Layers, Smartphone, Sparkles, Trophy, Users } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useGsapReveal } from "@/hooks/useGsapReveal";
@@ -25,36 +23,53 @@ function CountUpStat({ metric }: { metric: HighlightMetric }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const state = { primary: 0, start: 0 };
-    const ctx = gsap.context(() => {
-      gsap.to(state, {
-        primary: metric.target,
-        start: metric.rangeStart ?? 0,
-        duration: 1.35,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          once: true,
-        },
-        onStart: () => {
-          setValue(0);
-          if (metric.rangeStart !== undefined) setRangeVal(0);
-        },
-        onUpdate: () => {
-          setValue(Math.round(state.primary));
-          if (metric.rangeStart !== undefined) {
-            setRangeVal(Math.round(state.start));
-          }
-        },
-      });
-    }, ref);
+    let cancelled = false;
+    let revertCtx: (() => void) | undefined;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+
+        Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+          ([{ default: gsap }, { ScrollTrigger }]) => {
+            if (cancelled || !ref.current) return;
+            gsap.registerPlugin(ScrollTrigger);
+            const state = { primary: 0, start: 0 };
+            const ctx = gsap.context(() => {
+              gsap.to(state, {
+                primary: metric.target,
+                start: metric.rangeStart ?? 0,
+                duration: 1.35,
+                ease: "power3.out",
+                onStart: () => {
+                  setValue(0);
+                  if (metric.rangeStart !== undefined) setRangeVal(0);
+                },
+                onUpdate: () => {
+                  setValue(Math.round(state.primary));
+                  if (metric.rangeStart !== undefined) {
+                    setRangeVal(Math.round(state.start));
+                  }
+                },
+              });
+            }, ref);
+            revertCtx = () => ctx.revert();
+          }
+        );
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      revertCtx?.();
+    };
   }, [metric.rangeStart, metric.target]);
 
   return (

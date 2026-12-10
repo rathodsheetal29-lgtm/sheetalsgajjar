@@ -9,15 +9,16 @@ import {
 } from "@/components/creative/CreativeVentureCard";
 import { CreativeVentureShowcase } from "@/components/creative/CreativeVentureShowcase";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { CREATIVE_VENTURES_DATA } from "@/data/creativeWorldData";
+import { getLocalizedCreativeVentures } from "@/data/locales/creativeTranslations";
 import type { CreativeVentureId } from "@/types/portfolio";
 
 export function BeyondTechSection() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const ventures = getLocalizedCreativeVentures(locale);
   const [selectedVentureId, setSelectedVentureId] = useState<CreativeVentureId | null>(null);
 
   const selectedVenture = selectedVentureId
-    ? (CREATIVE_VENTURES_DATA.find((v) => v.id === selectedVentureId) ?? null)
+    ? (ventures.find((v) => v.id === selectedVentureId) ?? null)
     : null;
 
   return (
@@ -47,9 +48,9 @@ export function BeyondTechSection() {
               {t.creativeWorld.eyebrow}
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              Beyond Technology,{" "}
+              {t.creativeWorld.headingPrefix}{" "}
               <span className="bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
-                Into Creativity
+                {t.creativeWorld.headingHighlight}
               </span>
             </h2>
             <p className="mt-3 text-base sm:text-lg font-medium leading-relaxed text-slate-600 dark:text-slate-300">
@@ -59,11 +60,11 @@ export function BeyondTechSection() {
 
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 font-mono text-xs font-medium text-purple-700 dark:text-purple-200">
             <span className="h-2 w-2 rounded-full bg-fuchsia-400 animate-pulse" />
-            {t.creativeWorld.exploreLabel} · {CREATIVE_VENTURES_DATA.length} Chapters
+            {t.creativeWorld.exploreLabel} · {ventures.length} {t.creativeWorld.chaptersSuffix}
           </span>
         </motion.div>
 
-        {/* Category Navigation Strip (6 Ventures + Universe Overview) */}
+        {/* Category Navigation Strip */}
         <div
           role="tablist"
           aria-label={t.creativeWorld.heading}
@@ -91,7 +92,7 @@ export function BeyondTechSection() {
             <span className="relative z-10">{t.creativeWorld.allTabLabel}</span>
           </button>
 
-          {CREATIVE_VENTURES_DATA.map((venture) => {
+          {ventures.map((venture) => {
             const Icon = CREATIVE_VENTURE_ICONS[venture.iconKey];
             const isSelected = selectedVentureId === venture.id;
 
@@ -122,13 +123,13 @@ export function BeyondTechSection() {
           })}
         </div>
 
-        {/* Interactive Switch: 6-Card Asymmetric Bento OR Detailed Showcase */}
+        {/* Interactive Switch: Bento Grid OR Detailed Showcase */}
         <AnimatePresence mode="wait">
           {selectedVenture ? (
             <CreativeVentureShowcase
               key={selectedVenture.id}
               venture={selectedVenture}
-              allVentures={CREATIVE_VENTURES_DATA}
+              allVentures={ventures}
               onBack={() => setSelectedVentureId(null)}
               onSelectVenture={(id) => setSelectedVentureId(id)}
               backLabel={t.creativeWorld.backToWorldLabel}
@@ -143,7 +144,7 @@ export function BeyondTechSection() {
               transition={{ duration: 0.28 }}
               className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12"
             >
-              {CREATIVE_VENTURES_DATA.map((venture, idx) => (
+              {ventures.map((venture, idx) => (
                 <CreativeVentureCard
                   key={venture.id}
                   venture={venture}

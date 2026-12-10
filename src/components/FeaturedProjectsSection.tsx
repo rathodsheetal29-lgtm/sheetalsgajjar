@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { TechIcon } from "@/components/icons/TechIcons";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { PORTFOLIO_PROJECTS } from "@/data/projectsData";
+import { getLocalizedProjects } from "@/data/locales/projectsTranslations";
 import type { PortfolioProjectItem, ProjectFilterId } from "@/types/portfolio";
 
 const FILTER_ICON_KEYS: Partial<
@@ -37,6 +37,7 @@ function AnimatedDeviceMockup({
   onSelectIndex,
   prevLabel,
   nextLabel,
+  viewScreenAriaPrefix,
   size = "card",
 }: {
   project: PortfolioProjectItem;
@@ -47,6 +48,7 @@ function AnimatedDeviceMockup({
   onSelectIndex: (idx: number) => void;
   prevLabel: string;
   nextLabel: string;
+  viewScreenAriaPrefix: string;
   size?: "card" | "modal";
 }) {
   const activeScreen = project.screenshots[screenIndex] ?? project.screenshots[0];
@@ -105,6 +107,7 @@ function AnimatedDeviceMockup({
                   src={activeScreen.imageSrc}
                   alt={`${project.title} — ${activeScreen.title}`}
                   fill
+                  loading="lazy"
                   sizes={isModal ? "230px" : "200px"}
                   className="object-contain"
                 />
@@ -134,7 +137,7 @@ function AnimatedDeviceMockup({
         <p className="font-mono text-[11px] font-semibold text-slate-800 dark:text-cyan-200">
           {activeScreen.title}
         </p>
-        <div className="mt-1.5 flex items-center justify-center gap-1.5">
+        <div className="mt-1.5 flex items-center justify-center gap-1">
           {project.screenshots.map((shot, idx) => (
             <button
               key={shot.id}
@@ -144,12 +147,16 @@ function AnimatedDeviceMockup({
                 onSelectIndex(idx);
               }}
               aria-label={shot.title}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                idx === screenIndex
-                  ? "w-6 bg-gradient-to-r from-cyan-400 to-purple-500"
-                  : "w-1.5 bg-slate-400/45 dark:bg-white/25 hover:bg-cyan-400/60"
-              }`}
-            />
+              className="flex h-6 min-w-[24px] items-center justify-center rounded-full px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  idx === screenIndex
+                    ? "w-6 bg-gradient-to-r from-cyan-400 to-purple-500"
+                    : "w-1.5 bg-slate-400/55 dark:bg-white/30 hover:bg-cyan-400/70"
+                }`}
+              />
+            </button>
           ))}
           <span className="ml-1 font-mono text-[10px] font-semibold text-slate-600 dark:text-cyan-300">
             {String(screenIndex + 1).padStart(2, "0")}/{String(project.screenshots.length).padStart(2, "0")}
@@ -165,11 +172,11 @@ function AnimatedDeviceMockup({
           }`}
         >
           {project.screenshots.map((shot, idx) => (
-            <button
+              <button
               key={shot.id}
               type="button"
               onClick={() => onSelectIndex(idx)}
-              aria-label={`View ${shot.title}`}
+              aria-label={`${viewScreenAriaPrefix} ${shot.title}`}
               className={`relative aspect-[9/16] overflow-hidden rounded-lg border transition-all ${
                 idx === screenIndex
                   ? "border-cyan-400 ring-2 ring-cyan-400/40 scale-[1.03]"
@@ -178,8 +185,9 @@ function AnimatedDeviceMockup({
             >
               <Image
                 src={shot.imageSrc}
-                alt={shot.title}
+                alt={`${project.title} — ${shot.title}`}
                 fill
+                loading="lazy"
                 sizes="64px"
                 className="object-cover"
               />
@@ -230,7 +238,8 @@ function StoreLinkPill({
 }
 
 export function FeaturedProjectsSection() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const localizedProjects = getLocalizedProjects(locale);
   const [activeFilter, setActiveFilter] = useState<ProjectFilterId>("all");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [cardScreenState, setCardScreenState] = useState<
@@ -243,11 +252,11 @@ export function FeaturedProjectsSection() {
 
   const filteredProjects =
     activeFilter === "all"
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((project) => project.filterPlatforms.includes(activeFilter));
+      ? localizedProjects
+      : localizedProjects.filter((project) => project.filterPlatforms.includes(activeFilter));
 
   const selectedProject = selectedProjectId
-    ? (PORTFOLIO_PROJECTS.find((item) => item.id === selectedProjectId) ?? null)
+    ? (localizedProjects.find((item) => item.id === selectedProjectId) ?? null)
     : null;
   const selectedScreenCount = selectedProject?.screenshots.length ?? 0;
 
@@ -296,8 +305,8 @@ export function FeaturedProjectsSection() {
   }, [selectedProjectId, selectedScreenCount]);
 
   const countForFilter = (filterId: ProjectFilterId) => {
-    if (filterId === "all") return PORTFOLIO_PROJECTS.length;
-    return PORTFOLIO_PROJECTS.filter((project) => project.filterPlatforms.includes(filterId)).length;
+    if (filterId === "all") return localizedProjects.length;
+    return localizedProjects.filter((project) => project.filterPlatforms.includes(filterId)).length;
   };
 
   return (
@@ -449,6 +458,7 @@ export function FeaturedProjectsSection() {
                           onSelectIndex={(i) => updateCardScreen(project.id, i, true, totalScreens)}
                           prevLabel={t.projects.prevScreenLabel}
                           nextLabel={t.projects.nextScreenLabel}
+                          viewScreenAriaPrefix={t.projects.viewScreenAriaPrefix}
                           size="card"
                         />
                       </div>
@@ -626,6 +636,7 @@ export function FeaturedProjectsSection() {
                     }
                     prevLabel={t.projects.prevScreenLabel}
                     nextLabel={t.projects.nextScreenLabel}
+                    viewScreenAriaPrefix={t.projects.viewScreenAriaPrefix}
                     size="modal"
                   />
 

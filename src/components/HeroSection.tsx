@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowDown,
   ArrowRight,
@@ -21,10 +19,9 @@ import { SITE_ASSETS } from "@/data/siteConfig";
 import { PortraitPlaceholder } from "@/components/PortraitPlaceholder";
 import { MagneticLink } from "@/components/MagneticButton";
 
-const FLOATING_TECH_BADGES = [
+const FLOATING_TECH_BADGE_CONFIG = [
   {
-    label: "Android",
-    sub: "Kotlin · Jetpack",
+    key: "android" as const,
     icon: Smartphone,
     position: "-top-4 -left-2 sm:-left-7",
     delay: "0s",
@@ -32,8 +29,7 @@ const FLOATING_TECH_BADGES = [
     accent: "from-emerald-400/25 to-blue-500/25 border-emerald-400/35 text-emerald-700 dark:text-emerald-300",
   },
   {
-    label: "iOS",
-    sub: "Swift · SwiftUI",
+    key: "ios" as const,
     icon: Cpu,
     position: "top-20 -right-2 sm:-right-9",
     delay: "0.9s",
@@ -41,8 +37,7 @@ const FLOATING_TECH_BADGES = [
     accent: "from-blue-500/25 to-indigo-500/25 border-blue-400/35 text-blue-700 dark:text-blue-300",
   },
   {
-    label: "Cross-Platform",
-    sub: "Flutter · RN",
+    key: "cross" as const,
     icon: Layers,
     position: "bottom-20 -left-2 sm:-left-8",
     delay: "1.4s",
@@ -50,8 +45,7 @@ const FLOATING_TECH_BADGES = [
     accent: "from-purple-500/25 to-fuchsia-500/25 border-purple-400/35 text-purple-700 dark:text-purple-300",
   },
   {
-    label: "Agile Delivery",
-    sub: "CI/CD · Scale",
+    key: "agile" as const,
     icon: GitBranch,
     position: "-bottom-4 right-2 sm:-right-5",
     delay: "0.5s",
@@ -76,34 +70,46 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.to(".hero-parallax-slow", {
-          y: -65,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.8,
-          },
-        });
-        gsap.to(".hero-parallax-portrait", {
-          y: 38,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.9,
-          },
-        });
-      });
-    }, sectionRef);
+    const mq = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    if (!mq.matches) return;
 
-    return () => ctx.revert();
+    let revertFn: (() => void) | undefined;
+    let cancelled = false;
+
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled || !sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const ctx = gsap.context(() => {
+          gsap.to(".hero-parallax-slow", {
+            y: -65,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          });
+          gsap.to(".hero-parallax-portrait", {
+            y: 38,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          });
+        }, sectionRef);
+        revertFn = () => ctx.revert();
+      }
+    );
+
+    return () => {
+      cancelled = true;
+      revertFn?.();
+    };
   }, []);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
@@ -197,38 +203,23 @@ export function HeroSection() {
 
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left Column: Editorial Typography & CTAs */}
+        {/* Left Column: Editorial Typography & CTAs (immediately visible SSR for crisp LCP) */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-white/75 dark:bg-[#0c1738]/75 px-4 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 shadow-sm backdrop-blur-md"
-          >
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-white/75 dark:bg-[#0c1738]/75 px-4 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 shadow-sm backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-purple-500" />
             <span>{t.hero.badge}</span>
-          </motion.div>
+          </div>
 
           {/* Animated Name Reveal */}
           <div className="mt-6 overflow-hidden">
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl leading-[1.03]"
-            >
+            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl leading-[1.03]">
               <span className="bg-gradient-to-r from-[#0a1638] via-blue-600 to-purple-600 dark:from-white dark:via-blue-300 dark:to-purple-400 bg-clip-text text-transparent animate-gradient-text">
                 {t.hero.name}
               </span>
-            </motion.h1>
+            </h1>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.15 }}
-            className="mt-5 space-y-2"
-          >
+          <div className="mt-5 space-y-2">
             <p className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
               {t.hero.role}
             </p>
@@ -236,24 +227,14 @@ export function HeroSection() {
               <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
               <span>{t.hero.experienceLine}</span>
             </p>
-          </motion.div>
+          </div>
 
-          <motion.blockquote
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.25 }}
-            className="mt-6 max-w-2xl border-l-2 border-blue-500/60 dark:border-purple-400/60 pl-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg"
-          >
+          <blockquote className="mt-6 max-w-2xl border-l-2 border-blue-500/60 dark:border-purple-400/60 pl-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
             &ldquo;{t.hero.description}&rdquo;
-          </motion.blockquote>
+          </blockquote>
 
           {/* 3 Magnetic Action CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.35 }}
-            className="mt-9 flex flex-wrap items-center gap-3.5"
-          >
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <MagneticLink
               href="#career"
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0e225c] via-blue-600 to-purple-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-shadow duration-300 hover:shadow-xl hover:shadow-purple-600/35"
@@ -278,16 +259,11 @@ export function HeroSection() {
               <MessageSquareHeart className="h-4 w-4" />
               <span>{t.hero.ctaConnect}</span>
             </MagneticLink>
-          </motion.div>
+          </div>
         </div>
 
         {/* Right Column: 3D Depth Portrait Card & Floating Tech Badges */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.2 }}
-          className="hero-parallax-portrait lg:col-span-5 relative mx-auto w-full max-w-[330px] sm:max-w-md"
-        >
+        <div className="hero-parallax-portrait lg:col-span-5 relative mx-auto w-full max-w-[330px] sm:max-w-md">
           <div
             aria-hidden="true"
             className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-blue-600/25 via-indigo-500/15 to-purple-600/25 blur-2xl"
@@ -312,33 +288,49 @@ export function HeroSection() {
             />
           </motion.div>
 
-          {FLOATING_TECH_BADGES.map((badge, index) => {
+          {FLOATING_TECH_BADGE_CONFIG.map((badge, index) => {
             const Icon = badge.icon;
+            const labelMap = {
+              android: {
+                label: t.hero.floatingBadges.androidLabel,
+                sub: t.hero.floatingBadges.androidSub,
+              },
+              ios: {
+                label: t.hero.floatingBadges.iosLabel,
+                sub: t.hero.floatingBadges.iosSub,
+              },
+              cross: {
+                label: t.hero.floatingBadges.crossLabel,
+                sub: t.hero.floatingBadges.crossSub,
+              },
+              agile: {
+                label: t.hero.floatingBadges.agileLabel,
+                sub: t.hero.floatingBadges.agileSub,
+              },
+            } as const;
+            const copy = labelMap[badge.key];
             return (
-              <motion.div
-                key={badge.label}
-                whileHover={{ scale: 1.07, y: -3 }}
-                animate={{
-                  x: (tilt.px / 18) * badge.depth * 0.4,
-                  y: (tilt.py / 14) * badge.depth * 0.4,
+              <div
+                key={badge.key}
+                style={{
+                  animationDelay: badge.delay,
+                  transform: `translate3d(${((tilt.px / 18) * badge.depth * 0.4).toFixed(1)}px, ${((tilt.py / 14) * badge.depth * 0.4).toFixed(1)}px, 0)`,
                 }}
-                transition={{ type: "spring", stiffness: 180, damping: 18 }}
-                style={{ animationDelay: badge.delay }}
                 className={`absolute ${badge.position} ${
                   index % 2 === 0 ? "animate-float-slow" : "animate-float-reverse"
-                } z-20 flex cursor-default items-center gap-2 rounded-2xl border bg-gradient-to-br ${badge.accent} bg-white/90 dark:bg-[#091330]/90 px-3 py-2 shadow-lg backdrop-blur-xl`}
+                } z-20 flex cursor-default items-center gap-2 rounded-2xl border bg-gradient-to-br ${badge.accent} bg-white/90 dark:bg-[#091330]/90 px-3 py-2 shadow-lg backdrop-blur-xl transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105`}
               >
                 <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-white/80 dark:bg-white/10">
                   <Icon className="h-4 w-4" />
                 </span>
                 <div className="leading-tight">
-                  <div className="text-[11px] sm:text-xs font-bold">{badge.label}</div>
-                  <div className="font-mono text-[9px] sm:text-[10px] opacity-80">{badge.sub}</div>
+                  <div className="text-[11px] sm:text-xs font-bold">{copy.label}</div>
+                  <div className="font-mono text-[9px] sm:text-[10px] opacity-80">{copy.sub}</div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
       {/* Animated Scroll Indicator */}

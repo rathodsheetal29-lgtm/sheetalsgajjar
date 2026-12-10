@@ -276,7 +276,7 @@ export function TechnicalExpertiseSection() {
                       {activeCategory.tagline}
                     </span>
                     <span className="rounded-full border border-slate-900/10 dark:border-white/15 bg-slate-100/80 dark:bg-white/5 px-3 py-1 font-mono text-[11px] font-semibold text-slate-700 dark:text-cyan-300">
-                      {activeCategory.skills.length} Capabilities
+                      {activeCategory.skills.length} {t.expertise.capabilitiesSuffix}
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
@@ -290,7 +290,7 @@ export function TechnicalExpertiseSection() {
                 <div className="flex flex-col items-start gap-3 lg:items-end shrink-0">
                   <div className="rounded-2xl border border-blue-500/20 bg-blue-500/8 dark:bg-[#0d1c44]/90 px-4 py-3 text-left lg:text-right">
                     <div className="font-mono text-[10px] uppercase tracking-widest text-blue-600 dark:text-cyan-300">
-                      Core Stack Highlights
+                      {t.expertise.coreStackHighlightsLabel}
                     </div>
                     <div className="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
                       {activeCategory.overviewHighlight}
