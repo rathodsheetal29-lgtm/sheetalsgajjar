@@ -42,13 +42,13 @@ npm install
 
 2. **Configure optional environment variables:**
 
-Copy `.env.example` to `.env.local` if you want server-side contact form delivery via Formspree or Resend:
+Copy `.env.example` to `.env.local` if you want direct contact form delivery via Formspree:
 
 ```bash
 cp .env.example .env.local
 ```
 
-> Without `FORMSPREE_ENDPOINT` or `RESEND_API_KEY` configured, the form validates inputs and provides a pre-filled `mailto:` draft fallback. Never commit `.env.local` or secrets.
+> Without `NEXT_PUBLIC_FORMSPREE_ENDPOINT` configured, the form validates inputs and provides a pre-filled `mailto:` draft fallback. Never commit `.env.local` or secrets.
 
 3. **Run in development:**
 
@@ -58,12 +58,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-4. **Lint & build for production:**
+4. **Lint & build static output (`out/`):**
 
 ```bash
 npm run lint
 npm run build
-npm run start
 ```
 
 ---
@@ -81,11 +80,11 @@ npm run start
 
 ---
 
-## Deployment Readiness
+## Firebase Hosting Deployment
 
-Because the contact form uses the App Router API route `src/app/api/contact/route.ts`, deploy using **Vercel** (recommended for Next.js 16) or a **Node.js server** running `npm run build` + `npm run start` rather than static-only file hosting:
+Configured for **Firebase Hosting** (project `sheetal-s-gajjar`) using Next.js static export (`output: "export"` -> `out/`):
 
-1. Connect the GitHub repository to your hosting provider (e.g., Vercel).
-2. Add environment variables in the hosting dashboard (`FORMSPREE_ENDPOINT` or `RESEND_API_KEY`, `CONTACT_RECIPIENT_EMAIL`, `CONTACT_FROM_EMAIL`).
-3. Attach your custom domain `sheetalsgajjar.com` and enable HTTPS / SSL in the host DNS settings.
-4. Verify `/`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, and `POST /api/contact` on your preview URL before cutting over DNS.
+1. Set optional `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in `.env.local` before building if direct form submission is desired.
+2. Build static production assets: `npm run build`
+3. Deploy to Firebase Hosting: `firebase deploy --only hosting`
+4. Preview URL: `https://sheetal-s-gajjar.web.app` (attach custom domain `sheetalsgajjar.com` in Firebase Console → Hosting → Add custom domain).

@@ -22,6 +22,7 @@ import {
 import { InstagramIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
+  buildContactMailtoUrl,
   CONTACT_PROFILE,
   INQUIRY_TYPE_OPTIONS,
   validateContactPayload,
@@ -79,7 +80,7 @@ export function ConnectFooter() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const { isValid, fieldErrors: errors } = validateContactPayload(formState);
+    const { isValid, fieldErrors: errors, cleaned } = validateContactPayload(formState);
     if (!isValid) {
       setFieldErrors(localizeFieldErrors(errors));
       setFeedback({
@@ -93,29 +94,40 @@ export function ConnectFooter() {
     setFieldErrors({});
     setFeedback({ status: "idle", message: "" });
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formState),
+    const formspreeEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim();
+    const mailtoUrl = buildContactMailtoUrl(cleaned);
+
+    if (!formspreeEndpoint) {
+      setFeedback({
+        status: "mailto_fallback",
+        message: ct.mailtoFallbackMessage,
+        mailtoUrl,
       });
-      const data = (await response.json()) as {
-        ok?: boolean;
-        mode?: string;
-        message?: string;
-        mailtoUrl?: string;
-        fieldErrors?: ContactFormErrors;
-      };
+      setIsSubmitting(false);
+      return;
+    }
 
-      if (data.fieldErrors) {
-        setFieldErrors(localizeFieldErrors(data.fieldErrors));
-      }
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: cleaned.fullName,
+          email: cleaned.email,
+          subject: `[${cleaned.inquiryType}] ${cleaned.subject}`,
+          inquiryType: cleaned.inquiryType,
+          message: cleaned.message,
+        }),
+      });
 
-      if (response.ok && data.ok && data.mode === "delivered") {
+      if (response.ok) {
         setFeedback({
           status: "delivered",
           message:
-            `${ct.deliveredSuccessPrefix} ${formState.fullName}${ct.deliveredSuccessMiddle} ${CONTACT_PROFILE.name}.`,
+            `${ct.deliveredSuccessPrefix} ${cleaned.fullName}${ct.deliveredSuccessMiddle} ${CONTACT_PROFILE.name}.`,
         });
         setFormState({
           fullName: "",
@@ -124,23 +136,18 @@ export function ConnectFooter() {
           inquiryType: INQUIRY_TYPE_OPTIONS[0],
           message: "",
         });
-      } else if (data.mode === "mailto_fallback" && data.mailtoUrl) {
-        setFeedback({
-          status: "mailto_fallback",
-          message: ct.mailtoFallbackMessage,
-          mailtoUrl: data.mailtoUrl,
-        });
       } else {
         setFeedback({
           status: "error",
           message: ct.submitErrorMessage,
-          mailtoUrl: data.mailtoUrl,
+          mailtoUrl,
         });
       }
     } catch {
       setFeedback({
         status: "error",
         message: ct.networkErrorMessage,
+        mailtoUrl,
       });
     } finally {
       setIsSubmitting(false);

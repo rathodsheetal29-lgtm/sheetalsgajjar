@@ -43,6 +43,7 @@ lighthouse-*.json
 # vercel & firebase
 .vercel
 .firebase/
+firebase-debug.log*
 
 # typescript
 *.tsbuildinfo
