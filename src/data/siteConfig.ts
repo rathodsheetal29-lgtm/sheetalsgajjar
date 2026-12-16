@@ -10,6 +10,8 @@ export const SITE_ASSETS = {
   aboutPortraitSrc: "/images/sheetal-about-portrait.webp" as string | null,
   suratCitySrc: "/images/cities/surat-tapi-riverfront.webp",
   ahmedabadCitySrc: "/images/cities/ahmedabad-sabarmati-riverfront.webp",
+  // Set verified PDF path in /public/resume/ when supplied (e.g. "/resume/Sheetal-Gajjar-Resume.pdf")
+  resumePdfSrc: null as string | null,
 };
 
 export const CAREER_TIMELINE_ENTRIES: CareerEntry[] = [
@@ -84,26 +86,6 @@ export const CERTIFICATIONS_LIST: CertificationEntry[] = [
       "Recognized three times for high-impact mobile delivery execution, client trust, and cross-functional team leadership.",
     isPlaceholder: false,
   },
-  {
-    id: "cert-placeholder-1",
-    title: "[Editable Project Management / Agile Certification]",
-    issuer: "[Editable Certifying Body · e.g. PMI / Scrum Alliance]",
-    year: "[Year]",
-    badgeType: "certificate",
-    description:
-      "Replaceable credential card ready for verified certification name, issuing organization, and credential ID in src/data/siteConfig.ts.",
-    isPlaceholder: true,
-  },
-  {
-    id: "cert-placeholder-2",
-    title: "[Editable Cloud / Technical Leadership Credential]",
-    issuer: "[Editable Platform / Institution]",
-    year: "[Year]",
-    badgeType: "leadership",
-    description:
-      "Replaceable recognition or certification slot ready for verified details without inventing unconfirmed credentials.",
-    isPlaceholder: true,
-  },
 ];
 
 export const SOCIAL_PROFILES: SocialProfileConfig[] = [
@@ -128,15 +110,7 @@ export const SOCIAL_PROFILES: SocialProfileConfig[] = [
     name: "LinkedIn",
     handle: "sheetal-rathod-4181a76a",
     url: "https://www.linkedin.com/in/sheetal-rathod-4181a76a/",
-    tagline: "Technical Project Management, mobile delivery & leadership insights",
+    tagline: "Mobile Project Management, delivery leadership & tech collaboration insights",
     accent: "from-blue-600/25 via-sky-500/20 to-indigo-600/20",
-  },
-  {
-    id: "facebook",
-    name: "Facebook",
-    handle: "Sheetal Gajjar",
-    url: null, // Paste supplied Facebook URL here
-    tagline: "Community updates, creative projects & personal milestones",
-    accent: "from-indigo-600/25 via-blue-600/20 to-violet-600/20",
   },
 ];

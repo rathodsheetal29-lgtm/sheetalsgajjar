@@ -23,11 +23,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
       "Tailored behavioral training & pet nutrition guidance plans",
     ],
     roleTitle: "Mobile Project Manager · Delivery Leadership",
+    contribution:
+      "Guided cross-platform planning, routine telemetry UX alignment, and coordinated Play Store & App Store release sign-offs.",
     responsibilities: [
       "Coordinated sprint planning, milestone estimation, and cross-functional Android & iOS team execution",
       "Managed client communication, requirement alignment reviews, and regular stakeholder progress demos",
       "Directed QA verification cycles and coordinated Google Play & Apple App Store release readiness",
     ],
+    challenges: [
+      "Synchronizing offline-to-cloud routine tracking reliably alongside scheduled reminder notifications",
+      "Keeping Android and iOS UX parity aligned across biometric login and multi-pet profile updates",
+    ],
+    learning:
+      "Strengthened structured milestone estimation and offline-sync QA checklists across consumer mobile apps.",
     deliveryHighlights: [
       "Coordinated end-to-end delivery across design, mobile engineering, and QA squads",
       "Maintained predictable sprint cadence and clear stakeholder delivery governance",
@@ -86,11 +94,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
       "Real-time order dispatch telemetry and fulfillment updates",
     ],
     roleTitle: "Mobile Project Manager · Delivery Governance",
+    contribution:
+      "Aligned multi-squad mobile delivery, release risk governance, and end-to-end store submission discipline.",
     responsibilities: [
       "Coordinated feature delivery roadmaps and cross-team dependencies across mobile engineering and QA",
       "Aligned client stakeholders on release scope, UAT approvals, and production risk mitigation",
       "Managed build validation cadence and cross-platform store release coordination",
     ],
+    challenges: [
+      "Coordinating checkout, catalog discovery, and real-time order updates across large merchant catalogs",
+      "Balancing rapid campaign banners and seasonal release timelines without regressing core shopping flows",
+    ],
+    learning:
+      "Deepened dependency mapping and disciplined UAT gating for high-traffic commerce applications.",
     deliveryHighlights: [
       "Structured multi-team delivery across complex e-commerce storefront and checkout flows",
       "Governed UAT release gates and coordinated multi-device regression readiness",
@@ -149,11 +165,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
       "Granular topic progress tracking and study plan milestone organization",
     ],
     roleTitle: "Mobile Project Manager · Release & QA Leadership",
+    contribution:
+      "Directed release readiness, adaptive calendar synchronization checks, and cross-device QA sign-off.",
     responsibilities: [
       "Managed sprint commitments, estimation, and delivery schedules across Android and iOS squads",
       "Coordinated QA regression cycles, issue triage, and stakeholder UAT reviews",
       "Supervised store release governance and post-release stability checks across mobile platforms",
     ],
+    challenges: [
+      "Validating downloadable audio/video playback and resume state reliability across intermittent connectivity",
+      "Ensuring dynamic study schedule recalculations stayed predictable during content updates",
+    ],
+    learning:
+      "Refined regression test matrices for offline-heavy EdTech workflows and learner progress persistence.",
     deliveryHighlights: [
       "Disciplined delivery execution across offline media and adaptive study plan modules",
       "Close QA and UAT coordination ensuring reliable multi-device playback behavior",
@@ -215,11 +239,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectItem[] = [
       "Educational animations & interoception practice",
     ],
     roleTitle: "Mobile Project Manager · AI Product Delivery",
+    contribution:
+      "Shaped multi-modal sprint coordination linking conversational AI flows, audio/video learning modules, and mobile release gates.",
     responsibilities: [
       "Led sprint execution and delivery coordination across mobile engineering, UX, and QA teams",
       "Facilitated requirement alignment for conversational AI workflows, media library modules, and guided exercises",
       "Managed cross-platform testing cycles and coordinated Google Play & App Store deployments",
     ],
+    challenges: [
+      "Structuring text and voice AI guidance smoothly alongside curated anxiety learning pathways",
+      "Coordinating gentle animation pacing and accessibility verification across wellness practices",
+    ],
+    learning:
+      "Gained hands-on delivery discipline for AI-powered mobile products balancing empathetic UX with predictable iteration.",
     deliveryHighlights: [
       "Coordinated multi-modal product delivery spanning conversational chat, audio/video learning, and guided practices",
       "Maintained high clarity between stakeholder feedback, iteration velocity, and store release gates",

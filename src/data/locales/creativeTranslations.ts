@@ -311,10 +311,43 @@ const CREATIVE_VENTURES_TRANSLATIONS: Record<
         "visual-ig": { label: "Instagram पर विज़ुअल फ़ीड देखें" },
       },
     },
+    "corporate-unfiltered": {
+      shortTitle: "Corporate Unfiltered",
+      title: "Corporate Unfiltered",
+      categoryLabel: "07 · कार्यस्थल हास्य और रील्स",
+      tagline: "@corporate.unfiltered29 · ऑफिस ह्यूमर",
+      headline: "ऑफिस लाइफ, रियल कहानियाँ और Instagram रील्स पर बेबाक मज़ा",
+      description:
+        "मेरा समर्पित सोशल मीडिया प्रोजेक्ट जहाँ मैं कॉर्पोरेट जीवन के मज़ेदार अनुभव, ऑफिस की हल्की-फुल्की बातें और सहकर्मियों के यादगार पल Instagram रील्स के ज़रिए साझा करती हूँ।",
+      highlights: [
+        "स्टैंडअप, डेडलाइन और ऑफिस संस्कृति की मज़ेदार कहानियाँ",
+        "शॉर्ट-फ़ॉर्म कॉमेडी रील्स और कार्यस्थल हास्य अवलोकन",
+        "Instagram (@corporate.unfiltered29) पर स्वतंत्र क्रिएटिव पहल",
+      ],
+      pillars: [
+        {
+          title: "रिलेटेबल ऑफिस जीवन",
+          detail: "रोज़मर्रा की मीटिंग्स, डेडलाइन और ऑफिस पलों को मनोरंजक कॉमेडी में बदलना।",
+        },
+        {
+          title: "AI और विज़ुअल स्टोरीटेलिंग",
+          detail: "Instagram रील्स के लिए प्रभावशाली हुक्स, शार्प एडिटिंग और रचनात्मक AI विज़ुअल्स।",
+        },
+        {
+          title: "स्वाभाविक हास्य",
+          detail: "टीम भावना से जुड़ी सच्ची, सहज और मुस्कुराहट लाने वाली प्रस्तुति।",
+        },
+      ],
+      externalLinkLabels: {
+        "corporate-unfiltered-ig": {
+          label: "Instagram पर @corporate.unfiltered29 फ़ॉलो करें",
+        },
+      },
+    },
     "lifestyle-adventures": {
-      shortTitle: "लाइफस्टाइल और यात्रा",
-      title: "Travel, Road Trips, Driving, Cooking & Dancing",
-      categoryLabel: "07 · काम से परे जीवन",
+      shortTitle: "काम से परे जीवन",
+      title: "Life Beyond Work",
+      categoryLabel: "08 · यात्रा, ड्राइविंग, कुकिंग और डांसिंग",
       tagline: "खुली सड़कें · पाक कला · लय और गति",
       headline: "हाईवे यात्राओं, व्यंजनों, नृत्य और नए अनुभवों से ऊर्जा पाना",
       description:
@@ -341,7 +374,7 @@ const CREATIVE_VENTURES_TRANSLATIONS: Record<
           title: "कार ड्राइविंग और टू-व्हीलर राइडिंग",
           subtitle: "लंबे ड्राइव पर शांत एकाग्रता और दोपहिया सवारी का स्वतंत्र आनंद।",
           tag: "ड्राइविंग और राइडिंग",
-          mediaLabel: "creativeWorldData.ts में संपादनीय फ़ोटो स्लॉट",
+          mediaLabel: "Instagram पर सफ़र और राइड रील्स देखें",
         },
         cooking: {
           title: "कुकिंग और रेसिपी प्रयोग",
@@ -649,10 +682,43 @@ const CREATIVE_VENTURES_TRANSLATIONS: Record<
         "visual-ig": { label: "Instagram પર વિઝ્યુઅલ ફીડ જુઓ" },
       },
     },
+    "corporate-unfiltered": {
+      shortTitle: "Corporate Unfiltered",
+      title: "Corporate Unfiltered",
+      categoryLabel: "07 · ઓફિસ હ્યુમર અને રીલ્સ",
+      tagline: "@corporate.unfiltered29 · ઓફિસ હાસ્ય",
+      headline: "ઓફિસ લાઇફ, સાચી વાતો અને Instagram રીલ્સ પર નિખાલસ મજા",
+      description:
+        "મારો સ્વતંત્ર સોશિયલ મીડિયા પ્રોજેક્ટ જ્યાં હું કોર્પોરેટ જીવનના રમૂજી અનુભવો, ઓફિસની હળવી ક્ષણો અને સહકર્મીઓ સાથેના યાદગાર પળો Instagram રીલ્સ દ્વારા શેર કરું છું.",
+      highlights: [
+        "સ્ટેન્ડઅપ, ડેડલાઇન અને ઓફિસ કલ્ચરની રમૂજી વાતો",
+        "શોર્ટ-ફોર્મ કોમેડી રીલ્સ અને કાર્યસ્થળના હળવા અવલોકનો",
+        "Instagram (@corporate.unfiltered29) પર સ્વતંત્ર સર્જનાત્મક પહેલ",
+      ],
+      pillars: [
+        {
+          title: "રિલેટેબલ ઓફિસ જીવન",
+          detail: "રોજિંદી મીટિંગ્સ, ડેડલાઇન અને ઓફિસની ક્ષણોને મનોરંજક કોમેડીમાં ફેરવવી.",
+        },
+        {
+          title: "AI અને વિઝ્યુઅલ સ્ટોરીટેલિંગ",
+          detail: "Instagram રીલ્સ માટે આકર્ષક હુક્સ, શાર્પ એડિટિંગ અને સર્જનાત્મક AI વિઝ્યુઅલ્સ.",
+        },
+        {
+          title: "સાચું હાસ્ય",
+          detail: "ટીમ ભાવના અને રોજિંદા જીવન સાથે જોડાયેલી નિખાલસ રજૂઆત.",
+        },
+      ],
+      externalLinkLabels: {
+        "corporate-unfiltered-ig": {
+          label: "Instagram પર @corporate.unfiltered29 ફોલો કરો",
+        },
+      },
+    },
     "lifestyle-adventures": {
-      shortTitle: "લાઇફસ્ટાઇલ અને પ્રવાસ",
-      title: "Travel, Road Trips, Driving, Cooking & Dancing",
-      categoryLabel: "07 · કામની બહારનું જીવન",
+      shortTitle: "કામથી પર જીવન",
+      title: "Life Beyond Work",
+      categoryLabel: "08 · પ્રવાસ, ડ્રાઇવિંગ, કુકિંગ અને ડાન્સિંગ",
       tagline: "ખુલ્લા રસ્તા · રસોઈ કળા · લય અને ગતિ",
       headline: "હાઇવે પ્રવાસ, વાનગીઓ, નૃત્ય અને નવા અનુભવોથી ઊર્જા મેળવવી",
       description:
@@ -679,7 +745,7 @@ const CREATIVE_VENTURES_TRANSLATIONS: Record<
           title: "કાર ડ્રાઇવિંગ અને ટુ-વ્હીલર રાઇડિંગ",
           subtitle: "લાંબી ડ્રાઇવ પર શાંત એકાગ્રતા અને ટુ-વ્હીલર સવારીનો આનંદ.",
           tag: "ડ્રાઇવિંગ અને રાઇડિંગ",
-          mediaLabel: "creativeWorldData.ts માં સંપાદનયોગ્ય ફોટો સ્લોટ",
+          mediaLabel: "Instagram પર ડ્રાઇવ અને રાઇડ રીલ્સ જુઓ",
         },
         cooking: {
           title: "કુકિંગ અને રેસીપી પ્રયોગો",

@@ -1,21 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Award, Layers, Smartphone, Sparkles, Trophy, Users } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useGsapReveal } from "@/hooks/useGsapReveal";
 import type { HighlightMetric } from "@/types/portfolio";
-
-const STAT_ICONS = [Award, Smartphone, Layers, Users, Trophy];
-
-const ACCENT_MAP: Record<HighlightMetric["accent"], string> = {
-  blue: "from-blue-600 to-indigo-600 shadow-blue-600/25",
-  purple: "from-purple-600 to-fuchsia-600 shadow-purple-600/25",
-  indigo: "from-indigo-600 to-blue-500 shadow-indigo-600/25",
-  cyan: "from-sky-500 to-blue-600 shadow-sky-500/25",
-  violet: "from-violet-600 to-purple-600 shadow-violet-600/25",
-};
 
 function CountUpStat({ metric }: { metric: HighlightMetric }) {
   const [value, setValue] = useState(metric.target);
@@ -43,7 +32,7 @@ function CountUpStat({ metric }: { metric: HighlightMetric }) {
               gsap.to(state, {
                 primary: metric.target,
                 start: metric.rangeStart ?? 0,
-                duration: 1.35,
+                duration: 1.25,
                 ease: "power3.out",
                 onStart: () => {
                   setValue(0);
@@ -73,7 +62,10 @@ function CountUpStat({ metric }: { metric: HighlightMetric }) {
   }, [metric.rangeStart, metric.target]);
 
   return (
-    <div ref={ref} className="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-[2.6rem]">
+    <div
+      ref={ref}
+      className="font-display text-5xl font-bold tracking-tight text-champagne-text sm:text-[3.25rem]"
+    >
       {metric.rangeStart !== undefined ? (
         <span>
           {rangeVal}–{value}
@@ -93,59 +85,51 @@ export function HighlightsSection() {
   const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGsapReveal(sectionRef, { selector: ".highlight-card-item", stagger: 0.08 });
+  useGsapReveal(sectionRef, { selector: ".highlight-card-item", stagger: 0.07 });
 
   return (
-    <section id="highlights" ref={sectionRef} className="relative scroll-mt-24 py-20 sm:py-24">
+    <section
+      id="highlights"
+      ref={sectionRef}
+      className="relative scroll-mt-24 border-y border-border-subtle bg-surface py-16 sm:py-22"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-blue-600 dark:text-blue-400">
-            <Sparkles className="h-3.5 w-3.5 text-purple-500" />
-            {t.highlights.eyebrow}
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-            {t.highlights.heading}
-          </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-champagne-text">
+              <Sparkles className="h-3.5 w-3.5 text-champagne" />
+              {t.highlights.eyebrow}
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+              {t.highlights.heading}
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
             {t.highlights.subheading}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {t.highlights.items.map((metric, idx) => {
-            const Icon = STAT_ICONS[idx % STAT_ICONS.length];
-            const accentClass = ACCENT_MAP[metric.accent];
+        {/* Clean Editorial Index Band (no repetitive glowing card boxes) */}
+        <div className="mt-12 grid grid-cols-1 divide-y divide-border-subtle border-y border-border-subtle sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x">
+          {t.highlights.items.map((metric, idx) => (
+            <div
+              key={metric.id}
+              className="highlight-card-item group flex flex-col justify-between px-4 py-7 sm:px-6 transition-colors duration-200 hover:bg-card/60"
+            >
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                <span>0{idx + 1}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-champagne/80" />
+              </div>
 
-            return (
-              <motion.div
-                key={metric.id}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 280, damping: 20 }}
-                className="highlight-card-item group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-900/10 dark:border-white/10 bg-white/85 dark:bg-[#0a132c]/85 p-6 shadow-lg backdrop-blur-xl transition-colors duration-300 hover:border-blue-500/40"
-              >
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 blur-2xl transition-transform duration-500 group-hover:scale-125" />
-
-                <div>
-                  <span
-                    className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${accentClass} text-white shadow-md`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-
-                  <div className="mt-5">
-                    <CountUpStat metric={metric} />
-                  </div>
-                  <h3 className="mt-2 text-sm font-bold leading-snug text-slate-900 dark:text-slate-100">
-                    {metric.label}
-                  </h3>
-                </div>
-
-                <p className="mt-4 border-t border-slate-900/10 dark:border-white/10 pt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  {metric.detail}
-                </p>
-              </motion.div>
-            );
-          })}
+              <div className="mt-4">
+                <CountUpStat metric={metric} />
+                <h3 className="mt-2 text-sm font-semibold tracking-tight text-foreground">
+                  {metric.label}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted">{metric.detail}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #040816 0%, #0c1a42 52%, #1d103e 100%)",
-          color: "#f8fafc",
+          background: "linear-gradient(135deg, #102C26 0%, #163B32 55%, #1D5143 100%)",
+          color: "#F7F5EF",
           fontFamily: "sans-serif",
         }}
       >
@@ -33,19 +33,19 @@ export default function OpenGraphImage() {
             style={{
               width: "56px",
               height: "56px",
-              borderRadius: "16px",
-              background: "linear-gradient(135deg, #2563eb, #7c3aed)",
+              borderRadius: "12px",
+              background: "#B9A477",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "24px",
               fontWeight: 800,
-              color: "#ffffff",
+              color: "#102C26",
             }}
           >
             SG
           </div>
-          <div style={{ fontSize: "22px", color: "#93c5fd", letterSpacing: "0.08em" }}>
+          <div style={{ fontSize: "20px", color: "#E9DFC9", letterSpacing: "0.14em" }}>
             SHEETALSGAJJAR.COM
           </div>
         </div>
@@ -53,10 +53,10 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "68px",
+              fontSize: "70px",
               fontWeight: 800,
-              lineHeight: 1.05,
-              color: "#ffffff",
+              lineHeight: 1.04,
+              color: "#F7F5EF",
             }}
           >
             Sheetal Gajjar
@@ -65,7 +65,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "34px",
               fontWeight: 600,
-              color: "#67e8f9",
+              color: "#B9A477",
             }}
           >
             Mobile Project Manager &amp; Technical Project Manager
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "24px",
-              color: "#cbd5e1",
+              color: "#D4DDD5",
               maxWidth: "960px",
               lineHeight: 1.4,
             }}
@@ -87,15 +87,15 @@ export default function OpenGraphImage() {
             display: "flex",
             gap: "16px",
             fontSize: "20px",
-            color: "#e2e8f0",
+            color: "#E9DFC9",
           }}
         >
           <span
             style={{
               padding: "10px 20px",
-              borderRadius: "999px",
-              background: "rgba(59,130,246,0.22)",
-              border: "1px solid rgba(96,165,250,0.45)",
+              borderRadius: "8px",
+              background: "rgba(185,164,119,0.16)",
+              border: "1px solid rgba(185,164,119,0.5)",
             }}
           >
             13+ Years IT Experience
@@ -103,9 +103,9 @@ export default function OpenGraphImage() {
           <span
             style={{
               padding: "10px 20px",
-              borderRadius: "999px",
-              background: "rgba(168,85,247,0.22)",
-              border: "1px solid rgba(192,132,252,0.45)",
+              borderRadius: "8px",
+              background: "rgba(233,223,201,0.1)",
+              border: "1px solid rgba(233,223,201,0.35)",
             }}
           >
             100+ Mobile Apps Delivered

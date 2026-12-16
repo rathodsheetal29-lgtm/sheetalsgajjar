@@ -56,10 +56,17 @@ const ACHIEVEMENTS_TRANSLATIONS: Record<Exclude<Locale, "en">, AchievementsLocal
       },
       "albiorix-4th-anniversary-motorcycle": {
         title: "चौथी वर्षगांठ समारोह और मोटरसाइकिल हैंडओवर",
-        occasion: "Albiorix Technology Pvt. Ltd. · 4th Year Celebration",
+        occasion: "टीम उत्सव · Albiorix Technology",
         caption:
-          "Albiorix Technology की चौथी वर्षगांठ का एक यादगार पड़ाव — मोटरसाइकिल चाबी हैंडओवर के साथ साझा प्रगति और सराहना का प्रतीक।",
+          "Albiorix Technology की चौथी वर्षगांठ का यादगार पड़ाव — मोटरसाइकिल हैंडओवर के साथ साझा प्रगति का उत्सव।",
         alt: "Albiorix Technology की चौथी वर्षगांठ पर मैट ब्लैक मोटरसाइकिल के साथ शीतल गज्जर।",
+      },
+      "flutter-conf-india-community": {
+        title: "Flutter Conf India कम्युनिटी पल",
+        occasion: "मोबाइल टेक कम्युनिटी · FCI कॉन्फ़्रेंस",
+        caption:
+          "Flutter Conf India में मोबाइल इंजीनियर्स और स्पीकर्स के साथ जुड़ाव एवं साझा सीख।",
+        alt: "Flutter Conf India (FCI) में डैश मैस्कॉट्स के साथ मुस्कुराती शीतल गज्जर।",
       },
     },
   },
@@ -101,10 +108,17 @@ const ACHIEVEMENTS_TRANSLATIONS: Record<Exclude<Locale, "en">, AchievementsLocal
       },
       "albiorix-4th-anniversary-motorcycle": {
         title: "ચોથી વર્ષગાંઠ ઉજવણી અને મોટરસાઇકલ હેન્ડઓવર",
-        occasion: "Albiorix Technology Pvt. Ltd. · 4th Year Celebration",
+        occasion: "ટીમ ઉજવણી · Albiorix Technology",
         caption:
-          "Albiorix Technology ની ચોથી વર્ષગાંઠનું અવિસ્મરણીય સીમાચિહ્ન — મોટરસાઇકલ ચાવી હેન્ડઓવર સાથે સહિયારા વિકાસ અને પ્રશંસાની ઉજવણી.",
+          "Albiorix Technology ની ચોથી વર્ષગાંઠનું યાદગાર સીમાચિહ્ન — મોટરસાઇકલ હેન્ડઓવર સાથે સહિયારી પ્રગતિની ઉજવણી.",
         alt: "Albiorix Technology ની ચોથી વર્ષગાંઠે મેટ બ્લેક મોટરસાઇકલ સાથે શીતલ ગજ્જર.",
+      },
+      "flutter-conf-india-community": {
+        title: "Flutter Conf India કોમ્યુનિટી ક્ષણ",
+        occasion: "મોબાઇલ ટેક કોમ્યુનિટી · FCI કોન્ફરન્સ",
+        caption:
+          "Flutter Conf India ખાતે મોબાઇલ એન્જિનિયર્સ અને સ્પીકર્સ સાથે જોડાણ તથા ટેક કોમ્યુનિટી ઉત્સાહ.",
+        alt: "Flutter Conf India (FCI) માં ડેશ મેસ્કોટ્સ સાથે હસતી શીતલ ગજ્જર.",
       },
     },
   },

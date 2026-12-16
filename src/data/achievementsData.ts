@@ -138,9 +138,9 @@ export const SPECIAL_MOMENTS_PHOTOS: SpecialMomentPhoto[] = [
   {
     id: "albiorix-award-recognition",
     title: "Award Recognition Moment",
-    occasion: "Albiorix Technology Pvt. Ltd. · Emergence '22",
+    occasion: "Professional Recognition · Emergence '22",
     caption:
-      "Receiving recognition on stage at Albiorix Technology Pvt. Ltd.—celebrating dedication, ownership, and mobile project delivery leadership.",
+      "Receiving recognition on stage at Albiorix Technology Pvt. Ltd. for ownership and delivery leadership.",
     imageSrc: "/images/moments/albiorix-award-recognition.jpg",
     alt: "Sheetal Gajjar receiving an award trophy on stage alongside leadership at Albiorix Technology Pvt. Ltd.",
     width: 1024,
@@ -148,13 +148,24 @@ export const SPECIAL_MOMENTS_PHOTOS: SpecialMomentPhoto[] = [
   },
   {
     id: "albiorix-4th-anniversary-motorcycle",
-    title: "4th Anniversary Celebration & Motorcycle Handover",
-    occasion: "Albiorix Technology Pvt. Ltd. · 4th Year Celebration",
+    title: "4th Anniversary Celebration & Milestone",
+    occasion: "Team Celebration · Albiorix Technology",
     caption:
-      "Memorable milestone from the Albiorix Technology 4th anniversary celebration—marking shared growth and appreciation with a motorcycle key handover.",
+      "Celebrating four years of shared team growth and a memorable motorcycle handover moment.",
     imageSrc: "/images/moments/albiorix-4th-anniversary-motorcycle.jpg",
     alt: "Sheetal Gajjar during the Albiorix Technology 4th Anniversary celebration beside a matte black motorcycle handover moment.",
     width: 1024,
     height: 682,
+  },
+  {
+    id: "flutter-conf-india-community",
+    title: "Flutter Conf India Community Moment",
+    occasion: "Mobile Tech Community · FCI Conference",
+    caption:
+      "Connecting with fellow mobile engineers and speakers while championing cross-platform craft.",
+    imageSrc: "/images/sheetal-hero-portrait.jpg",
+    alt: "Sheetal Gajjar smiling alongside Dash mascots at Flutter Conf India (FCI).",
+    width: 768,
+    height: 1024,
   },
 ];

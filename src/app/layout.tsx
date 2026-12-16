@@ -181,7 +181,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col selection:bg-blue-500/30 selection:text-blue-200">
+      <body className="min-h-full flex flex-col selection:bg-accent/25 selection:text-foreground">
         <ThemeProvider>
           <LanguageProvider>
             <MotionRoot>{children}</MotionRoot>

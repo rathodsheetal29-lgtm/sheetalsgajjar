@@ -1,17 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, type MouseEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
   Compass,
-  Cpu,
   FolderGit2,
-  GitBranch,
-  Layers,
   MessageSquareHeart,
-  Smartphone,
   Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -19,55 +14,13 @@ import { SITE_ASSETS } from "@/data/siteConfig";
 import { PortraitPlaceholder } from "@/components/PortraitPlaceholder";
 import { MagneticLink } from "@/components/MagneticButton";
 
-const FLOATING_TECH_BADGE_CONFIG = [
-  {
-    key: "android" as const,
-    icon: Smartphone,
-    position: "-top-4 -left-2 sm:-left-7",
-    delay: "0s",
-    depth: 14,
-    accent: "from-emerald-400/25 to-blue-500/25 border-emerald-400/35 text-emerald-700 dark:text-emerald-300",
-  },
-  {
-    key: "ios" as const,
-    icon: Cpu,
-    position: "top-20 -right-2 sm:-right-9",
-    delay: "0.9s",
-    depth: -16,
-    accent: "from-blue-500/25 to-indigo-500/25 border-blue-400/35 text-blue-700 dark:text-blue-300",
-  },
-  {
-    key: "cross" as const,
-    icon: Layers,
-    position: "bottom-20 -left-2 sm:-left-8",
-    delay: "1.4s",
-    depth: 18,
-    accent: "from-purple-500/25 to-fuchsia-500/25 border-purple-400/35 text-purple-700 dark:text-purple-300",
-  },
-  {
-    key: "agile" as const,
-    icon: GitBranch,
-    position: "-bottom-4 right-2 sm:-right-5",
-    delay: "0.5s",
-    depth: -12,
-    accent: "from-sky-500/25 to-purple-500/25 border-sky-400/35 text-sky-700 dark:text-sky-300",
-  },
-];
-
-const HERO_PARTICLES = [
-  { top: "16%", left: "14%", size: "h-1.5 w-1.5", color: "bg-blue-400/60", duration: "5s" },
-  { top: "24%", left: "48%", size: "h-2 w-2", color: "bg-purple-400/50", duration: "7s" },
-  { top: "68%", left: "18%", size: "h-1.5 w-1.5", color: "bg-cyan-400/55", duration: "6s" },
-  { top: "76%", left: "54%", size: "h-2 w-2", color: "bg-indigo-400/50", duration: "8s" },
-  { top: "20%", left: "84%", size: "h-1.5 w-1.5", color: "bg-purple-300/60", duration: "6.5s" },
-  { top: "62%", left: "90%", size: "h-2 w-2", color: "bg-blue-300/55", duration: "7.5s" },
-];
-
 export function HeroSection() {
   const { t } = useLanguage();
-  const [pointer, setPointer] = useState({ x: 50, y: 40 });
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, px: 0, py: 0 });
   const sectionRef = useRef<HTMLElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const rafMoveRef = useRef<number | null>(null);
+  const pendingPointerRef = useRef({ normX: 0.5, normY: 0.4 });
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
@@ -81,24 +34,14 @@ export function HeroSection() {
         if (cancelled || !sectionRef.current) return;
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
-          gsap.to(".hero-parallax-slow", {
-            y: -65,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
           gsap.to(".hero-parallax-portrait", {
-            y: 38,
+            y: 34,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: 0.85,
             },
           });
         }, sectionRef);
@@ -109,27 +52,42 @@ export function HeroSection() {
     return () => {
       cancelled = true;
       revertFn?.();
+      if (rafMoveRef.current !== null) cancelAnimationFrame(rafMoveRef.current);
     };
   }, []);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const normX = (e.clientX - rect.left) / rect.width;
-    const normY = (e.clientY - rect.top) / rect.height;
-    setPointer({ x: normX * 100, y: normY * 100 });
-
-    if (!window.matchMedia("(pointer: coarse)").matches) {
-      setTilt({
-        rx: (0.5 - normY) * 8,
-        ry: (normX - 0.5) * 10,
-        px: (normX - 0.5) * 18,
-        py: (normY - 0.5) * 14,
-      });
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
     }
+    const rect = e.currentTarget.getBoundingClientRect();
+    pendingPointerRef.current = {
+      normX: (e.clientX - rect.left) / rect.width,
+      normY: (e.clientY - rect.top) / rect.height,
+    };
+
+    if (rafMoveRef.current !== null) return;
+    rafMoveRef.current = requestAnimationFrame(() => {
+      rafMoveRef.current = null;
+      const { normX, normY } = pendingPointerRef.current;
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background = `radial-gradient(680px circle at ${(normX * 100).toFixed(1)}% ${(normY * 100).toFixed(1)}%, rgba(185, 164, 119, 0.14), rgba(29, 81, 67, 0.16) 42%, transparent 74%)`;
+      }
+      if (portraitWrapRef.current) {
+        const rx = ((0.5 - normY) * 5).toFixed(2);
+        const ry = ((normX - 0.5) * 6).toFixed(2);
+        portraitWrapRef.current.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+    });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0, px: 0, py: 0 });
+    if (portraitWrapRef.current) {
+      portraitWrapRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    }
   };
 
   return (
@@ -140,104 +98,63 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24"
     >
-      {/* Base Editorial Navy / Light Canvas */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,#e0e7ff_0%,#f6f8fc_55%,#eef2ff_100%)] dark:bg-[radial-gradient(ellipse_at_top,#0c1a42_0%,#040816_58%,#030510_100%)]" />
-
-      {/* Interactive Cursor Spotlight */}
+      {/* Centralized Emerald / Warm Ivory Editorial Canvas (zero CSS filter blur layers) */}
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "var(--hero-gradient)" }}
+      />
+
+      {/* Interactive Pointer Glint (rAF DOM only, zero React re-render) */}
+      <div
+        ref={spotlightRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(640px circle at ${pointer.x}% ${pointer.y}%, rgba(59, 130, 246, 0.18), rgba(147, 51, 234, 0.12) 38%, transparent 72%)`,
+          background:
+            "radial-gradient(680px circle at 52% 40%, rgba(185, 164, 119, 0.12), rgba(29, 81, 67, 0.14) 42%, transparent 74%)",
         }}
       />
 
-      {/* Ambient Gradient Orbs */}
+      {/* Fine Editorial Architectural Border Frame */}
       <div
         aria-hidden="true"
-        style={{ transform: `translate3d(${tilt.px * -0.5}px, ${tilt.py * -0.5}px, 0)` }}
-        className="hero-parallax-slow pointer-events-none absolute -top-28 -left-24 h-80 w-80 sm:h-96 sm:w-96 rounded-full bg-blue-600/20 dark:bg-blue-600/25 blur-3xl animate-float-slow transition-transform duration-300"
-      />
-      <div
-        aria-hidden="true"
-        style={{ transform: `translate3d(${tilt.px * 0.5}px, ${tilt.py * 0.5}px, 0)` }}
-        className="hero-parallax-slow pointer-events-none absolute top-1/3 -right-24 h-80 w-80 sm:h-[28rem] sm:w-[28rem] rounded-full bg-purple-600/20 dark:bg-purple-600/25 blur-3xl animate-float-reverse transition-transform duration-300"
+        className="pointer-events-none absolute inset-x-6 top-20 bottom-10 hidden lg:block border border-border-subtle/60"
       />
 
-      {/* Subtle Ambient Particles */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {HERO_PARTICLES.map((particle, idx) => (
-          <span
-            key={idx}
-            style={{ top: particle.top, left: particle.left, animationDuration: particle.duration }}
-            className={`absolute rounded-full ${particle.size} ${particle.color} animate-float-slow hidden sm:block`}
-          />
-        ))}
-      </div>
-
-      {/* Subtle Architectural Grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-
-      {/* 3D Floating Geometric Elements */}
-      <div aria-hidden="true" className="hero-parallax-slow pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute top-28 left-[8%] h-14 w-14 rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-500/15 to-purple-500/10 backdrop-blur-sm animate-float-slow hidden md:block"
-          style={{
-            transform: `perspective(600px) rotateX(${22 + tilt.rx}deg) rotateY(${-24 + tilt.ry}deg) translate3d(${tilt.px * 0.4}px, ${tilt.py * 0.4}px, 0)`,
-          }}
-        />
-        <div
-          style={{ transform: `translate3d(${tilt.px * -0.45}px, ${tilt.py * -0.45}px, 0)` }}
-          className="absolute bottom-28 left-[42%] h-10 w-10 rounded-full border border-purple-500/35 bg-purple-500/10 shadow-[0_0_25px_rgba(168,85,247,0.28)] animate-float-reverse hidden lg:block transition-transform duration-300"
-        />
-        <div className="absolute top-36 right-[44%] h-20 w-20 rounded-full border border-dashed border-blue-400/25 animate-orbit-slow hidden lg:block" />
-      </div>
-
-      {/* Main Content Container */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left Column: Editorial Typography & CTAs (immediately visible SSR for crisp LCP) */}
+      {/* Main Editorial Hero Composition */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        {/* Left Column: Expressive Serif Identity & Actions */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-white/75 dark:bg-[#0c1738]/75 px-4 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 shadow-sm backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-purple-500" />
+          <div className="inline-flex items-center gap-2.5 border-b border-border-accent pb-2 font-mono text-xs uppercase tracking-[0.22em] text-champagne-text">
+            <Sparkles className="h-3.5 w-3.5 text-champagne" />
             <span>{t.hero.badge}</span>
           </div>
 
-          {/* Animated Name Reveal */}
-          <div className="mt-6 overflow-hidden">
-            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl leading-[1.03]">
-              <span className="bg-gradient-to-r from-[#0a1638] via-blue-600 to-purple-600 dark:from-white dark:via-blue-300 dark:to-purple-400 bg-clip-text text-transparent animate-gradient-text">
-                {t.hero.name}
-              </span>
-            </h1>
-          </div>
+          {/* Oversized Bold Editorial Name */}
+          <h1 className="animate-name-reveal mt-6 font-display text-5xl font-bold tracking-tight text-foreground sm:text-7xl lg:text-[5.25rem] leading-[0.98]">
+            {t.hero.name}
+          </h1>
 
-          <div className="mt-5 space-y-2">
-            <p className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+          <div className="mt-6 space-y-2.5">
+            <p className="text-xl font-semibold tracking-tight text-champagne-text sm:text-2xl">
               {t.hero.role}
             </p>
-            <p className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-medium uppercase tracking-wider text-blue-700 dark:text-blue-300">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+            <p className="inline-flex items-center gap-2.5 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.16em] text-muted">
+              <span className="h-1.5 w-6 shrink-0 bg-accent" />
               <span>{t.hero.experienceLine}</span>
             </p>
           </div>
 
-          <blockquote className="mt-6 max-w-2xl border-l-2 border-blue-500/60 dark:border-purple-400/60 pl-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+          <blockquote className="mt-7 max-w-xl border-l-2 border-champagne pl-5 text-base leading-relaxed text-muted sm:text-lg">
             &ldquo;{t.hero.description}&rdquo;
           </blockquote>
 
-          {/* 3 Magnetic Action CTAs */}
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          {/* Clean Editorial Action Row */}
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <MagneticLink
               href="#career"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0e225c] via-blue-600 to-purple-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-shadow duration-300 hover:shadow-xl hover:shadow-purple-600/35"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-ink shadow-lg transition-opacity hover:opacity-92"
             >
               <Compass className="h-4 w-4" />
               <span>{t.hero.ctaJourney}</span>
@@ -246,15 +163,15 @@ export function HeroSection() {
 
             <MagneticLink
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 dark:border-white/15 bg-white/80 dark:bg-[#0b1636]/75 px-6 py-3.5 text-sm font-semibold text-slate-900 dark:text-white backdrop-blur-md transition-colors duration-300 hover:border-blue-500/50"
+              className="inline-flex items-center gap-2.5 rounded-full border border-border-accent bg-surface/80 px-6 py-3.5 text-sm font-semibold text-foreground transition-colors duration-200 hover:bg-card"
             >
-              <FolderGit2 className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <FolderGit2 className="h-4 w-4 text-champagne-text" />
               <span>{t.hero.ctaProjects}</span>
             </MagneticLink>
 
             <MagneticLink
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-purple-500/35 bg-purple-500/10 px-6 py-3.5 text-sm font-semibold text-purple-700 dark:text-purple-300 transition-colors duration-300 hover:bg-purple-500/20"
+              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-champagne-text underline-offset-4 hover:underline"
             >
               <MessageSquareHeart className="h-4 w-4" />
               <span>{t.hero.ctaConnect}</span>
@@ -262,21 +179,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: 3D Depth Portrait Card & Floating Tech Badges */}
-        <div className="hero-parallax-portrait lg:col-span-5 relative mx-auto w-full max-w-[330px] sm:max-w-md">
+        {/* Right Column: Clean Magazine-Style Portrait Frame */}
+        <div className="hero-parallax-portrait lg:col-span-5 relative mx-auto w-full max-w-[340px] sm:max-w-[430px]">
           <div
             aria-hidden="true"
-            className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-blue-600/25 via-indigo-500/15 to-purple-600/25 blur-2xl"
+            className="pointer-events-none absolute -top-3 -right-3 h-full w-full rounded-2xl border border-border-accent/55 hidden sm:block"
           />
-
-          <motion.div
-            animate={{
-              rotateX: tilt.rx,
-              rotateY: tilt.ry,
-            }}
-            transition={{ type: "spring", stiffness: 140, damping: 20 }}
-            style={{ transformPerspective: 1000 }}
-          >
+          <div ref={portraitWrapRef} className="transition-transform duration-200 ease-out">
             <PortraitPlaceholder
               variant="hero"
               imageSrc={SITE_ASSETS.heroPortraitSrc}
@@ -287,64 +196,20 @@ export function HeroSection() {
               footerLeft={t.hero.floatingRoleTag}
               footerRight={t.hero.floatingFocusTag}
             />
-          </motion.div>
-
-          {FLOATING_TECH_BADGE_CONFIG.map((badge, index) => {
-            const Icon = badge.icon;
-            const labelMap = {
-              android: {
-                label: t.hero.floatingBadges.androidLabel,
-                sub: t.hero.floatingBadges.androidSub,
-              },
-              ios: {
-                label: t.hero.floatingBadges.iosLabel,
-                sub: t.hero.floatingBadges.iosSub,
-              },
-              cross: {
-                label: t.hero.floatingBadges.crossLabel,
-                sub: t.hero.floatingBadges.crossSub,
-              },
-              agile: {
-                label: t.hero.floatingBadges.agileLabel,
-                sub: t.hero.floatingBadges.agileSub,
-              },
-            } as const;
-            const copy = labelMap[badge.key];
-            return (
-              <div
-                key={badge.key}
-                style={{
-                  animationDelay: badge.delay,
-                  transform: `translate3d(${((tilt.px / 18) * badge.depth * 0.4).toFixed(1)}px, ${((tilt.py / 14) * badge.depth * 0.4).toFixed(1)}px, 0)`,
-                }}
-                className={`absolute ${badge.position} ${
-                  index % 2 === 0 ? "animate-float-slow" : "animate-float-reverse"
-                } z-20 flex cursor-default items-center gap-2 rounded-2xl border bg-gradient-to-br ${badge.accent} bg-white/90 dark:bg-[#091330]/90 px-3 py-2 shadow-lg backdrop-blur-xl transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105`}
-              >
-                <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-white/80 dark:bg-white/10">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <div className="leading-tight">
-                  <div className="text-[11px] sm:text-xs font-bold">{copy.label}</div>
-                  <div className="font-mono text-[9px] sm:text-[10px] opacity-80">{copy.sub}</div>
-                </div>
-              </div>
-            );
-          })}
+          </div>
         </div>
       </div>
 
-      {/* Animated Scroll Indicator */}
+      {/* Subtle Scroll Cue */}
       <a
         href="#highlights"
         aria-label={t.hero.scrollLabel}
-        className="group absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 transition hover:text-blue-600 dark:hover:text-blue-300"
+        className="group absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-champagne-text"
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em]">{t.hero.scrollLabel}</span>
-        <span className="flex h-8 w-5 items-start justify-center rounded-full border border-slate-900/20 dark:border-white/25 p-1">
-          <span className="h-2 w-1 rounded-full bg-gradient-to-b from-blue-500 to-purple-500 animate-scroll-pulse" />
+        <span className="font-mono text-[10px] uppercase tracking-[0.22em]">
+          {t.hero.scrollLabel}
         </span>
-        <ArrowDown className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:translate-y-0.5" />
+        <ArrowDown className="h-3.5 w-3.5 animate-scroll-pulse" />
       </a>
     </section>
   );

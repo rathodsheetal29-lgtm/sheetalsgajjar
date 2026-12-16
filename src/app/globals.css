@@ -2,33 +2,69 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================================
+ * CENTRALIZED DESIGN TOKENS — EMERALD & CHAMPAGNE
+ * Bold · Editorial · Luxury · Personal Brand System
+ * ============================================================================ */
+
 :root {
-  --bg-primary: #f6f8fc;
-  --bg-secondary: #eef2ff;
-  --bg-elevated: rgba(255, 255, 255, 0.78);
-  --text-primary: #0b132b;
-  --text-secondary: #475569;
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --accent-navy: #0a1638;
-  --accent-blue: #2563eb;
-  --accent-purple: #7c3aed;
+  /* Light Theme Tokens */
+  --bg-primary: #F7F5EF;
+  --bg-secondary: #F0EEE6;
+  --bg-card: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.92);
+  --accent-primary: #1D5143;
+  --accent-secondary: #B9A477;
+  --text-primary: #23342D;
+  --text-secondary: #625F55;
+
+  /* Derived Semantic Tokens (Light) */
+  --accent-ink: #F7F5EF;
+  --accent-champagne-deep: #8C733E;
+  --border-subtle: rgba(35, 52, 45, 0.12);
+  --border-accent: rgba(185, 164, 119, 0.45);
+  --surface-tint: rgba(29, 81, 67, 0.06);
+  --champagne-tint: rgba(185, 164, 119, 0.14);
+  --shadow-editorial: 0 18px 44px -22px rgba(29, 81, 67, 0.22);
+  --nav-bg: rgba(247, 245, 239, 0.88);
+  --hero-gradient: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(185, 164, 119, 0.16) 0%, #F7F5EF 55%, #F0EEE6 100%);
 }
 
 .dark {
-  --bg-primary: #040816;
-  --bg-secondary: #0a122a;
-  --bg-elevated: rgba(10, 18, 42, 0.72);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --accent-navy: #07112b;
-  --accent-blue: #3b82f6;
-  --accent-purple: #a855f7;
+  /* Dark Theme Tokens */
+  --bg-primary: #102C26;
+  --bg-secondary: #163B32;
+  --bg-card: #1D5143;
+  --bg-elevated: rgba(22, 59, 50, 0.92);
+  --accent-primary: #B9A477;
+  --accent-secondary: #E9DFC9;
+  --text-primary: #F7F5EF;
+  --text-secondary: #D4DDD5;
+
+  /* Derived Semantic Tokens (Dark) */
+  --accent-ink: #102C26;
+  --accent-champagne-deep: #E9DFC9;
+  --border-subtle: rgba(233, 223, 201, 0.14);
+  --border-accent: rgba(185, 164, 119, 0.48);
+  --surface-tint: rgba(29, 81, 67, 0.55);
+  --champagne-tint: rgba(185, 164, 119, 0.14);
+  --shadow-editorial: 0 22px 52px -20px rgba(7, 20, 17, 0.65);
+  --nav-bg: rgba(16, 44, 38, 0.9);
+  --hero-gradient: radial-gradient(ellipse 85% 65% at 50% 0%, rgba(29, 81, 67, 0.72) 0%, #102C26 58%, #0C221D 100%);
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-card: var(--bg-card);
   --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-accent: var(--accent-primary);
+  --color-champagne: var(--accent-secondary);
+  --color-champagne-text: var(--accent-champagne-deep);
+  --color-accent-ink: var(--accent-ink);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-accent: var(--border-accent);
   --font-sans: var(--font-jakarta), var(--font-devanagari), var(--font-gujarati), system-ui, sans-serif;
   --font-display: var(--font-cormorant), var(--font-jakarta), var(--font-devanagari), var(--font-gujarati), Georgia, serif;
   --font-mono: var(--font-jetbrains), var(--font-devanagari), var(--font-gujarati), monospace;
@@ -48,27 +84,44 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+/* Shared Editorial Primitives */
+.editorial-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-editorial);
+}
+
+.editorial-panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.champagne-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-secondary), transparent);
 }
 
 @keyframes floatSlow {
   0%,
   100% {
-    transform: translate3d(0, 0px, 0) rotate(0deg);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -14px, 0) rotate(4deg);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
 @keyframes floatReverse {
   0%,
   100% {
-    transform: translate3d(0, 0px, 0) rotate(0deg);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, 14px, 0) rotate(-4deg);
+    transform: translate3d(0, 10px, 0);
   }
 }
 
@@ -84,20 +137,18 @@ body {
 @keyframes nameReveal {
   0% {
     opacity: 0;
-    transform: translateY(28px) skewY(2deg);
-    filter: blur(8px);
+    transform: translateY(24px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) skewY(0deg);
-    filter: blur(0px);
+    transform: translateY(0);
   }
 }
 
 @keyframes fadeUp {
   0% {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   100% {
     opacity: 1;
@@ -112,49 +163,34 @@ body {
     opacity: 0.9;
   }
   50% {
-    transform: translateY(7px);
+    transform: translateY(6px);
     opacity: 0.35;
   }
 }
 
-@keyframes gradientShift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 .animate-float-slow {
-  animation: floatSlow 6.5s ease-in-out infinite;
+  animation: floatSlow 7s ease-in-out infinite;
 }
 
 .animate-float-reverse {
-  animation: floatReverse 7.5s ease-in-out infinite;
+  animation: floatReverse 8s ease-in-out infinite;
 }
 
 .animate-orbit-slow {
-  animation: orbitSpin 28s linear infinite;
+  animation: orbitSpin 32s linear infinite;
 }
 
 .animate-name-reveal {
-  animation: nameReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: nameReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-fade-up {
   opacity: 0;
-  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-scroll-pulse {
-  animation: scrollPulse 1.8s ease-in-out infinite;
-}
-
-.animate-gradient-text {
-  background-size: 200% 200%;
-  animation: gradientShift 8s ease infinite;
+  animation: scrollPulse 1.9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,11 +203,9 @@ body {
   .animate-orbit-slow,
   .animate-name-reveal,
   .animate-fade-up,
-  .animate-scroll-pulse,
-  .animate-gradient-text {
+  .animate-scroll-pulse {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }

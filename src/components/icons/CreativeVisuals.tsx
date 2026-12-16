@@ -14,14 +14,14 @@ export function KidsProProductArtwork() {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-sky-400/25 bg-gradient-to-br from-[#061838] via-[#09244d] to-[#082c3e] p-4 shadow-inner">
+    <div className="relative overflow-hidden rounded-xl border border-[#B9A477]/30 bg-gradient-to-br from-[#102C26] via-[#163B32] to-[#1D5143] p-4 shadow-inner">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-sky-200">
           <Smartphone className="h-3 w-3 text-cyan-300" />
           {art.kidsProAppBadge}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
-          <ShieldCheck className="h-3 w-3" />
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#B9A477]/40 bg-[#B9A477]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#E9DFC9]">
+          <ShieldCheck className="h-3 w-3 text-[#B9A477]" />
           {art.kidSafeBadge}
         </span>
       </div>
@@ -30,7 +30,7 @@ export function KidsProProductArtwork() {
         {modules.map((mod) => (
           <div
             key={mod.code}
-            className="flex flex-col items-center rounded-xl border border-white/15 bg-white/5 px-2 py-2.5 text-center backdrop-blur-sm"
+            className="flex flex-col items-center rounded-lg border border-[#E9DFC9]/15 bg-white/5 px-2 py-2.5 text-center"
           >
             <span
               className={`flex h-7 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${mod.color} font-display text-xs font-extrabold text-white shadow-sm`}
@@ -73,7 +73,7 @@ export function AiStudioCanvasArtwork() {
   const art = t.creativeWorld.artwork;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#071436] via-[#0c1d4c] to-[#1f124d] p-4 shadow-inner">
+    <div className="relative overflow-hidden rounded-xl border border-[#B9A477]/30 bg-gradient-to-br from-[#102C26] via-[#163B32] to-[#1D5143] p-4 shadow-inner">
       <div className="flex items-center justify-between gap-3">
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-200">
@@ -108,7 +108,7 @@ export function ViewfinderTimelineArtwork() {
   const art = t.creativeWorld.artwork;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-sky-400/25 bg-gradient-to-br from-[#06122f] via-[#0b1b44] to-[#17123d] p-4 shadow-inner">
+    <div className="relative overflow-hidden rounded-xl border border-[#B9A477]/30 bg-gradient-to-br from-[#102C26] via-[#163B32] to-[#1D5143] p-4 shadow-inner">
       {/* Camera Corner Reticles */}
       <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-sky-200/85">
         <span className="inline-flex items-center gap-1.5">
@@ -143,7 +143,7 @@ export function LifestyleHorizonArtwork() {
   const art = t.creativeWorld.artwork;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-r from-[#071f2e] via-[#0a1d42] to-[#27153d] p-4 shadow-inner">
+    <div className="relative overflow-hidden rounded-xl border border-[#B9A477]/30 bg-gradient-to-r from-[#102C26] via-[#163B32] to-[#1D5143] p-4 shadow-inner">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-emerald-100">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-emerald-200">

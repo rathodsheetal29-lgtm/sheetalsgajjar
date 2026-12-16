@@ -430,10 +430,56 @@ export const CREATIVE_VENTURES_DATA: CreativeVentureItem[] = [
     ],
   },
   {
+    id: "corporate-unfiltered",
+    shortTitle: "Corporate Unfiltered",
+    title: "Corporate Unfiltered",
+    categoryLabel: "07 · Workplace Comedy & Reels",
+    tagline: "@corporate.unfiltered29 · Office Humor",
+    headline: "Office Life. Real Stories. Unfiltered Fun Across Instagram Reels",
+    description:
+      "My dedicated social media project sharing relatable corporate life, funny office moments, colleague banter, sprint-day reality, and workplace humor through short-form Instagram reels.",
+    accentGradient: "from-rose-500/25 via-amber-500/18 to-purple-600/25",
+    pillGradient: "from-amber-500 via-rose-500 to-purple-600",
+    borderGlow: "hover:border-rose-400/60",
+    badgeTextClass: "text-rose-700 dark:text-rose-300",
+    iconKey: "corporate-unfiltered",
+    highlights: [
+      "Relatable corporate culture stories, standups & colleague moments",
+      "Short-form comedy reels and witty workplace observations",
+      "Independent personal brand hosted on Instagram (@corporate.unfiltered29)",
+    ],
+    pillars: [
+      {
+        title: "Relatable Office Life",
+        detail:
+          "Turning everyday standups, deadline energy, and office hallway moments into crisp, entertaining comedy.",
+      },
+      {
+        title: "AI & Visual Storytelling",
+        detail:
+          "Combining expressive hooks, sharp editing, and experimental AI visuals tailored for Instagram Reels.",
+      },
+      {
+        title: "Authentic Humor",
+        detail:
+          "Keeping observations warm, witty, and grounded in real team camaraderie.",
+      },
+    ],
+    externalLinks: [
+      {
+        id: "corporate-unfiltered-ig",
+        label: "Follow @corporate.unfiltered29 on Instagram",
+        handle: "@corporate.unfiltered29",
+        url: "https://www.instagram.com/corporate.unfiltered29",
+        platform: "instagram",
+      },
+    ],
+  },
+  {
     id: "lifestyle-adventures",
-    shortTitle: "Lifestyle & Travel",
-    title: "Travel, Road Trips, Driving, Cooking & Dancing",
-    categoryLabel: "07 · Life Beyond the Desk",
+    shortTitle: "Life Beyond Work",
+    title: "Life Beyond Work",
+    categoryLabel: "08 · Travel, Driving, Cooking & Dancing",
     tagline: "Open Roads · Culinary Joy · Movement",
     headline: "Recharging Through Highways, Recipes, Rhythm & Spontaneous Adventures",
     description:
@@ -476,8 +522,8 @@ export const CREATIVE_VENTURES_DATA: CreativeVentureItem[] = [
         tag: "Driving & Riding",
         gradient: "from-sky-500/25 via-indigo-600/20 to-blue-700/25",
         iconKey: "driving",
-        mediaUrl: null,
-        mediaLabel: "Editable photo slot in creativeWorldData.ts",
+        mediaUrl: "https://www.instagram.com/sheetal1229",
+        mediaLabel: "See drive & ride reels on Instagram",
       },
       {
         id: "cooking",

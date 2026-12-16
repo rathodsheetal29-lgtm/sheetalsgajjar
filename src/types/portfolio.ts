@@ -93,7 +93,10 @@ export interface PortfolioProjectItem {
   summary: string;
   capabilities: string[];
   roleTitle: string;
+  contribution: string;
   responsibilities: string[];
+  challenges: string[];
+  learning: string;
   deliveryHighlights: string[];
   stackTags: string[];
   filterPlatforms: ProjectPlatformTag[];
@@ -103,6 +106,16 @@ export interface PortfolioProjectItem {
   iosStoreUrl: string | null;
   accentGradient: string;
   screenshots: ProjectScreenshotItem[];
+}
+
+export interface WorkPhilosophyPrinciple {
+  id: "people-first" | "ownership" | "continuous-learning" | "creative-thinking";
+  step: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  practice: string;
+  accent: "blue" | "cyan" | "purple" | "amber";
 }
 
 export interface CareerEntry {
@@ -168,6 +181,7 @@ export type CreativeVentureId =
   | "music-songwriting"
   | "ai-experiments"
   | "visual-production"
+  | "corporate-unfiltered"
   | "lifestyle-adventures";
 
 export interface CreativeMediaVideo {
@@ -276,10 +290,10 @@ export interface LifestyleItem {
 }
 
 export interface SocialProfileConfig {
-  id: "instagram" | "youtube" | "linkedin" | "facebook";
+  id: "instagram" | "youtube" | "linkedin";
   name: string;
   handle: string;
-  url: string | null;
+  url: string;
   tagline: string;
   accent: string;
 }
@@ -319,18 +333,9 @@ export interface LocalizedAchievementsTranslations {
   badgeLeadership: string;
   issuerLabel: string;
   dateIdLabel: string;
-  editableIssuerPlaceholder: string;
-  editableDatePlaceholder: string;
-  uploadPreviewCta: string;
   previewBadge: string;
-  replaceCertCta: string;
-  clearPreviewCta: string;
-  uploadAriaPrefix: string;
   modalEyebrow: string;
   modalCloseLabel: string;
-  modalLocalNotePrefix: string;
-  modalLocalNoteMiddle: string;
-  modalLocalNoteSuffix: string;
 }
 
 export interface LocalizedMomentsTranslations {
@@ -433,6 +438,13 @@ export interface SiteTranslations {
     photoHint: string;
     careerCta: string;
   };
+  philosophy: {
+    eyebrow: string;
+    headingPrefix: string;
+    headingHighlight: string;
+    subheading: string;
+    principles: WorkPhilosophyPrinciple[];
+  };
   expertise: {
     eyebrow: string;
     heading: string;
@@ -461,6 +473,9 @@ export interface SiteTranslations {
     capabilitiesHeading: string;
     technologiesLabel: string;
     roleHeading: string;
+    contributionHeading: string;
+    challengesHeading: string;
+    learningHeading: string;
     highlightsHeading: string;
     storesHeading: string;
     storePendingNote: string;
@@ -548,8 +563,6 @@ export interface SiteTranslations {
     heading: string;
     subheading: string;
     visitLabel: string;
-    pendingLabel: string;
-    pendingNotice: string;
     taglines: Record<SocialProfileConfig["id"], string>;
   };
   connect: {
@@ -558,49 +571,15 @@ export interface SiteTranslations {
     headingHighlight: string;
     heading: string;
     subheading: string;
-    emailCta: string;
-    topLink: string;
-    copyright: string;
-    directDetailsLabel: string;
-    roleSummary: string;
+    emailTitle: string;
+    linkedinTitle: string;
+    instagramTitle: string;
     locationDisplay: string;
     whatsappCta: string;
     linkedinLabel: string;
     instagramLabel: string;
-    availabilityHeadline: string;
-    availabilityItems: string[];
-    formEyebrow: string;
-    formHeading: string;
-    responseNote: string;
-    fullNameLabel: string;
-    fullNamePlaceholder: string;
-    emailLabel: string;
-    emailPlaceholder: string;
-    subjectLabel: string;
-    subjectPlaceholder: string;
-    inquiryTypeLabel: string;
-    inquiryTypeLabels: Record<string, string>;
-    messageLabel: string;
-    messagePlaceholder: string;
-    sendingLabel: string;
-    sendLabel: string;
-    validationSummaryError: string;
-    validationErrors: {
-      fullName: string;
-      email: string;
-      subject: string;
-      inquiryType: string;
-      message: string;
-    };
-    deliveredSuccessPrefix: string;
-    deliveredSuccessMiddle: string;
-    mailtoFallbackTitle: string;
-    mailtoFallbackMessage: string;
-    openEmailDraftPrefix: string;
-    copyDraftLabel: string;
-    copiedLabel: string;
-    submitErrorMessage: string;
-    networkErrorMessage: string;
-    directSendErrorPrefix: string;
+    emailCta: string;
+    topLink: string;
+    copyright: string;
   };
 }

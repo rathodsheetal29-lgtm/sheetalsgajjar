@@ -22,36 +22,5 @@ export const CORPORATE_UNFILTERED_CONFIG: CorporateUnfilteredConfig = {
     "Colleague Moments",
     "Short-Form Instagram Reels",
   ],
-  reelSlots: [
-    {
-      id: "reel-slot-1",
-      title: "Relatable Office Situations",
-      topicTag: "Workplace Humour · Slot 01",
-      description:
-        "Editable Reel placeholder ready for your local cover image and direct Instagram Reel URL.",
-      thumbnailSrc: null,
-      reelUrl: null,
-      isPlaceholder: true,
-    },
-    {
-      id: "reel-slot-2",
-      title: "Colleague Moments & Banter",
-      topicTag: "Team Laughs · Slot 02",
-      description:
-        "Editable Reel placeholder ready for your local cover image and direct Instagram Reel URL.",
-      thumbnailSrc: null,
-      reelUrl: null,
-      isPlaceholder: true,
-    },
-    {
-      id: "reel-slot-3",
-      title: "Unfiltered Work Observations",
-      topicTag: "Short-Form Story · Slot 03",
-      description:
-        "Editable Reel placeholder ready for your local cover image and direct Instagram Reel URL.",
-      thumbnailSrc: null,
-      reelUrl: null,
-      isPlaceholder: true,
-    },
-  ],
+  reelSlots: [],
 };

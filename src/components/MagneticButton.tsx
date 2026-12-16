@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { useRef, type MouseEvent, type ReactNode } from "react";
 
 interface MagneticLinkProps {
   href: string;
@@ -10,35 +9,53 @@ interface MagneticLinkProps {
   strength?: number;
 }
 
-export function MagneticLink({ href, className = "", children, strength = 0.22 }: MagneticLinkProps) {
+export function MagneticLink({
+  href,
+  className = "",
+  children,
+  strength = 0.18,
+}: MagneticLinkProps) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const rafRef = useRef<number | null>(null);
 
   const handleMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
     const relX = (e.clientX - (rect.left + rect.width / 2)) * strength;
     const relY = (e.clientY - (rect.top + rect.height / 2)) * strength;
-    setOffset({ x: relX, y: relY });
+
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (ref.current) {
+        ref.current.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`;
+      }
+    });
   };
 
   const handleMouseLeave = () => {
-    setOffset({ x: 0, y: 0 });
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    if (ref.current) {
+      ref.current.style.transform = "translate3d(0px, 0px, 0)";
+    }
   };
 
   return (
-    <motion.a
+    <a
       ref={ref}
       href={href}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{ x: offset.x, y: offset.y }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18, mass: 0.5 }}
-      className={className}
+      className={`transition-transform duration-200 ease-out active:scale-[0.98] ${className}`}
     >
       {children}
-    </motion.a>
+    </a>
   );
 }
