@@ -280,6 +280,7 @@ export function HeroSection() {
             <PortraitPlaceholder
               variant="hero"
               imageSrc={SITE_ASSETS.heroPortraitSrc}
+              imageAlt="Sheetal Gajjar portrait at tech conference"
               title={t.hero.portraitTitle}
               subtitle={t.hero.portraitSubtitle}
               hint={t.hero.portraitHint}

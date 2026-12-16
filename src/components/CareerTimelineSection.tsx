@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type ComponentType, type SVGProps } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState, type ComponentType, type SVGProps } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
@@ -173,6 +173,7 @@ function CareerInfoCard({
 
 export function CareerTimelineSection() {
   const { locale, t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
   const milestones = getLocalizedCareerMilestones(locale);
   const finalIndex = milestones.length - 1;
 
@@ -181,9 +182,32 @@ export function CareerTimelineSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [maxUnlockedIndex, setMaxUnlockedIndex] = useState<number>(0);
   const [slideDirection, setSlideDirection] = useState<number>(1);
+  const [evolutionStep, setEvolutionStep] = useState<number>(0);
+  const [isEvolutionPlaying, setIsEvolutionPlaying] = useState<boolean>(false);
 
   const currentMilestone = milestones[activeIndex] ?? milestones[0];
   const progressPercent = (activeIndex / (milestones.length - 1)) * 100;
+  const evolutionRoutePercent = (evolutionStep / Math.max(1, finalIndex)) * 100;
+
+  // Sequentially progress through all 5 career stages (left to right) inside Full Journey
+  useEffect(() => {
+    if (viewMode !== "full" || !isEvolutionPlaying || prefersReducedMotion) {
+      return;
+    }
+
+    if (evolutionStep >= finalIndex) {
+      const doneTimer = window.setTimeout(() => {
+        setIsEvolutionPlaying(false);
+      }, 450);
+      return () => window.clearTimeout(doneTimer);
+    }
+
+    const stepTimer = window.setTimeout(() => {
+      setEvolutionStep((prev) => Math.min(finalIndex, prev + 1));
+    }, 1350);
+
+    return () => window.clearTimeout(stepTimer);
+  }, [viewMode, isEvolutionPlaying, evolutionStep, finalIndex, prefersReducedMotion]);
 
   const handleStartJourney = () => {
     setSlideDirection(1);
@@ -216,10 +240,33 @@ export function CareerTimelineSection() {
   };
 
   const handleShowFullJourney = () => {
+    if (prefersReducedMotion) {
+      setEvolutionStep(finalIndex);
+      setIsEvolutionPlaying(false);
+    } else {
+      setEvolutionStep(0);
+      setIsEvolutionPlaying(true);
+    }
     setViewMode("full");
   };
 
+  const handleReplayEvolution = () => {
+    if (prefersReducedMotion) {
+      setEvolutionStep(finalIndex);
+      setIsEvolutionPlaying(false);
+      return;
+    }
+    setEvolutionStep(0);
+    setIsEvolutionPlaying(true);
+  };
+
+  const handleFocusEvolutionStage = (idx: number) => {
+    setIsEvolutionPlaying(false);
+    setEvolutionStep(idx);
+  };
+
   const handleReplayJourney = () => {
+    setIsEvolutionPlaying(false);
     setSlideDirection(1);
     setActiveIndex(0);
     setMaxUnlockedIndex(0);
@@ -532,12 +579,21 @@ export function CareerTimelineSection() {
                   <button
                     type="button"
                     onClick={() => {
+                      setIsEvolutionPlaying(false);
                       setActiveIndex(finalIndex);
                       setViewMode("chapter");
                     }}
                     className="rounded-full border border-slate-900/15 dark:border-white/20 bg-white/80 dark:bg-white/5 px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-400"
                   >
                     {t.career.backToChaptersLabel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReplayEvolution}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/45 bg-cyan-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-cyan-200 transition hover:bg-cyan-500/20"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{t.career.replayEvolutionLabel}</span>
                   </button>
                   <button
                     type="button"
@@ -556,38 +612,84 @@ export function CareerTimelineSection() {
                 <div className="relative mb-6 flex h-10 items-center">
                   <div
                     aria-hidden="true"
-                    className="absolute right-[10%] left-[10%] h-1 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 shadow-[0_0_18px_rgba(56,189,248,0.8)]"
+                    className="absolute right-[10%] left-[10%] h-1 rounded-full bg-slate-300/60 dark:bg-white/15"
                   />
+                  <div
+                    aria-hidden="true"
+                    className="absolute right-[10%] left-[10%] h-1 overflow-visible rounded-full"
+                  >
+                    <motion.div
+                      animate={{ width: `${evolutionRoutePercent}%` }}
+                      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 shadow-[0_0_18px_rgba(56,189,248,0.85)]"
+                    >
+                      {!prefersReducedMotion && isEvolutionPlaying && (
+                        <span className="absolute -top-1 -right-1.5 h-3 w-3 rounded-full bg-white shadow-[0_0_14px_rgba(56,189,248,1)]" />
+                      )}
+                    </motion.div>
+                  </div>
 
                   <div className="relative z-10 grid w-full grid-cols-5 gap-4">
-                    {milestones.map((milestone) => (
-                      <div key={`full-pin-${milestone.id}`} className="flex justify-center">
-                        <span
-                          className={`flex h-9 w-9 items-center justify-center rounded-full border-2 shadow-lg ${
-                            milestone.isCurrentChapter
-                              ? "border-amber-200 bg-gradient-to-br from-amber-400 to-purple-600 text-white shadow-[0_0_18px_rgba(251,191,36,0.7)]"
-                              : "border-cyan-200 bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_0_14px_rgba(56,189,248,0.65)]"
-                          }`}
-                        >
-                          <MapPin className="h-4 w-4" />
-                        </span>
-                      </div>
-                    ))}
+                    {milestones.map((milestone, idx) => {
+                      const isStageActive = idx === evolutionStep;
+                      const isStageReached = idx <= evolutionStep;
+                      return (
+                        <div key={`full-pin-${milestone.id}`} className="flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() => handleFocusEvolutionStage(idx)}
+                            aria-label={`${milestone.year} - ${milestone.city}`}
+                            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 shadow-lg transition-all duration-500 ${
+                              milestone.isCurrentChapter
+                                ? "border-amber-200 bg-gradient-to-br from-amber-400 to-purple-600 text-white shadow-[0_0_18px_rgba(251,191,36,0.7)]"
+                                : "border-cyan-200 bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-[0_0_14px_rgba(56,189,248,0.65)]"
+                            } ${
+                              isStageActive
+                                ? "scale-120 ring-4 ring-cyan-400/35 dark:ring-purple-400/40"
+                                : isStageReached
+                                  ? "opacity-100"
+                                  : "opacity-55 hover:opacity-90"
+                            }`}
+                          >
+                            <MapPin className="h-4 w-4" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
                 {/* 5 Equal-Height Balanced Milestone Cards with Full-Body Avatar at Top */}
                 <div className="grid grid-cols-5 items-stretch gap-4">
-                  {milestones.map((milestone, idx) => (
+                  {milestones.map((milestone, idx) => {
+                    const isStageActive = idx === evolutionStep;
+                    const evolutionState = isEvolutionPlaying
+                      ? idx < evolutionStep
+                        ? "completed"
+                        : isStageActive
+                          ? "active"
+                          : "upcoming"
+                      : isStageActive
+                        ? "active"
+                        : "completed";
+
+                    return (
                     <motion.article
                       key={`full-card-${milestone.id}`}
+                      onClick={() => handleFocusEvolutionStage(idx)}
                       initial={{ opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, delay: idx * 0.08 }}
-                      className={`flex h-full flex-col justify-between rounded-3xl border p-4 xl:p-5 backdrop-blur-xl ${
+                      className={`flex h-full cursor-pointer flex-col justify-between rounded-3xl border p-4 xl:p-5 backdrop-blur-xl transition-all duration-500 ${
                         milestone.isCurrentChapter
                           ? "border-amber-400/80 bg-gradient-to-b from-amber-50/95 via-white/95 to-purple-50/90 dark:from-[#1c1439]/95 dark:via-[#101438]/95 dark:to-[#1d103d]/95 shadow-[0_0_28px_rgba(251,191,36,0.25)]"
                           : "border-blue-400/40 bg-white/90 dark:bg-[#091234]/90 shadow-lg"
+                      } ${
+                        isStageActive
+                          ? "ring-2 ring-cyan-400/70 dark:ring-purple-400/75 shadow-[0_0_34px_rgba(56,189,248,0.28)]"
+                          : evolutionState === "upcoming"
+                            ? "opacity-80"
+                            : "opacity-100"
                       }`}
                     >
                       <div>
@@ -595,10 +697,12 @@ export function CareerTimelineSection() {
                         <div className="mb-4 w-full">
                           <SheetalJourneyAvatar
                             avatarSrc={milestone.avatarSrc}
+                            previousAvatarSrc={idx > 0 ? milestones[idx - 1].avatarSrc : undefined}
                             alt={milestone.avatarAlt}
                             backdropStyle={milestone.backdropStyle}
                             accentColor={milestone.accentColor}
                             variant="timeline"
+                            evolutionState={evolutionState}
                           />
                         </div>
 
@@ -643,29 +747,51 @@ export function CareerTimelineSection() {
                         <span className="h-1.5 w-10 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500" />
                       </div>
                     </motion.article>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
               {/* TABLET & MOBILE BALANCED CARDS FOR FULL JOURNEY (< lg) */}
               <div className="lg:hidden grid grid-cols-1 gap-6 md:grid-cols-2">
-                {milestones.map((milestone) => (
+                {milestones.map((milestone, idx) => {
+                  const isStageActive = idx === evolutionStep;
+                  const evolutionState = isEvolutionPlaying
+                    ? idx < evolutionStep
+                      ? "completed"
+                      : isStageActive
+                        ? "active"
+                        : "upcoming"
+                    : isStageActive
+                      ? "active"
+                      : "completed";
+
+                  return (
                   <article
                     key={`full-mobile-${milestone.id}`}
-                    className={`flex flex-col justify-between rounded-3xl border p-5 shadow-xl backdrop-blur-xl ${
+                    onClick={() => handleFocusEvolutionStage(idx)}
+                    className={`flex cursor-pointer flex-col justify-between rounded-3xl border p-5 shadow-xl backdrop-blur-xl transition-all duration-500 ${
                       milestone.isCurrentChapter
                         ? "md:col-span-2 border-amber-400/75 bg-gradient-to-b from-amber-50/95 via-white/95 to-purple-50/90 dark:from-[#1c1439]/95 dark:via-[#101438]/95 dark:to-[#1d103d]/95"
                         : "border-blue-400/40 bg-white/90 dark:bg-[#081234]/90"
+                    } ${
+                      isStageActive
+                        ? "ring-2 ring-cyan-400/70 dark:ring-purple-400/75 shadow-[0_0_32px_rgba(56,189,248,0.26)]"
+                        : evolutionState === "upcoming"
+                          ? "opacity-80"
+                          : "opacity-100"
                     }`}
                   >
                     <div>
                       <div className="mb-4 w-full">
                         <SheetalJourneyAvatar
                           avatarSrc={milestone.avatarSrc}
+                          previousAvatarSrc={idx > 0 ? milestones[idx - 1].avatarSrc : undefined}
                           alt={milestone.avatarAlt}
                           backdropStyle={milestone.backdropStyle}
                           accentColor={milestone.accentColor}
                           variant="timeline"
+                          evolutionState={evolutionState}
                         />
                       </div>
 
@@ -705,7 +831,8 @@ export function CareerTimelineSection() {
                       </p>
                     </div>
                   </article>
-                ))}
+                  );
+                })}
               </div>
             </motion.div>
           )}

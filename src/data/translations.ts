@@ -265,6 +265,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       routeCardTitle: "Surat → Ahmedabad",
       routeStateLabel: "Gujarat, IN",
       routeCaption: "From early curiosity in Surat to leading mobile product delivery teams in Ahmedabad.",
+      suratPhotoAlt: "Tapi Riverfront and Cable-Stayed Bridge skyline in Surat, Gujarat",
+      ahmedabadPhotoAlt: "Sabarmati Riverfront and illuminated Atal Pedestrian Bridge in Ahmedabad, India",
       interactiveHighlights: [
         {
           id: "it-exp",
@@ -482,6 +484,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       currentChapterLabel: "CURRENT CHAPTER",
       fullJourneyHeading: "Complete Career Timeline (2013 – 2023)",
       fullJourneySubheading: "All five chapters from Surat to Pune to Ahmedabad.",
+      replayEvolutionLabel: "REPLAY EVOLUTION",
     },
     certifications: {
       eyebrow: "Credentials & Recognition",
@@ -814,6 +817,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       routeCardTitle: "सूरत → अहमदाबाद",
       routeStateLabel: "गुजरात, भारत",
       routeCaption: "सूरत की शुरुआती जिज्ञासा से अहमदाबाद में मोबाइल डिलीवरी टीमों के नेतृत्व तक का सफर।",
+      suratPhotoAlt: "सूरत, गुजरात में तापी नदी तट और केबल ब्रिज का दृश्य",
+      ahmedabadPhotoAlt: "अहमदाबाद, भारत में साबरमती रिवरफ्रंट और रोशन अटल पेडेस्ट्रियन ब्रिज",
       interactiveHighlights: [
         {
           id: "it-exp",
@@ -977,6 +982,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       currentChapterLabel: "वर्तमान अध्याय",
       fullJourneyHeading: "संपूर्ण करियर टाइमलाइन (2013 – 2023)",
       fullJourneySubheading: "सूरत से पुणे और अहमदाबाद तक के सभी पाँच अध्याय।",
+      replayEvolutionLabel: "विकास एनीमेशन फिर देखें",
     },
     certifications: {
       eyebrow: "प्रमाणपत्र और सम्मान",
@@ -1301,6 +1307,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       routeCardTitle: "સુરત → અમદાવાદ",
       routeStateLabel: "ગુજરાત, ભારત",
       routeCaption: "સુરતથી શરૂ થયેલી જિજ્ઞાસાથી અમદાવાદમાં મોબાઇલ ડિલિવરી ટીમોના નેતૃત્વ સુધીની સફર.",
+      suratPhotoAlt: "સુરત, ગુજરાતમાં તાપી રિવરફ્રન્ટ અને કેબલ બ્રિજનું દૃશ્ય",
+      ahmedabadPhotoAlt: "અમદાવાદ, ભારતમાં સાબરમતી રિવરફ્રન્ટ અને ઝળહળતો અટલ પેડેસ્ટ્રિયન બ્રિજ",
       interactiveHighlights: [
         {
           id: "it-exp",
@@ -1464,6 +1472,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       currentChapterLabel: "વર્તમાન અધ્યાય",
       fullJourneyHeading: "સંપૂર્ણ કારકિર્દી ટાઇમલાઇન (2013 – 2023)",
       fullJourneySubheading: "સુરતથી પુણે અને અમદાવાદ સુધીના પાંચેય અધ્યાય.",
+      replayEvolutionLabel: "વિકાસ એનિમેશન ફરી જુઓ",
     },
     certifications: {
       eyebrow: "પ્રમાણપત્રો અને સન્માન",

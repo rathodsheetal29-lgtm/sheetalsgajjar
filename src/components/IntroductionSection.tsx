@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -74,6 +75,9 @@ export function IntroductionSection() {
                 <PortraitPlaceholder
                   variant="intro"
                   imageSrc={SITE_ASSETS.aboutPortraitSrc}
+                  imageAlt="Sheetal Gajjar portrait wearing black outfit on balcony"
+                  imagePositionClass="object-[center_22%]"
+                  showCornerCameraBadge
                   title={t.intro.photoTitle}
                   subtitle={t.intro.photoSubtitle}
                   hint={t.intro.photoHint}
@@ -89,7 +93,7 @@ export function IntroductionSection() {
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              className="intro-reveal mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-slate-900/10 dark:border-white/15 bg-white/85 dark:bg-[#091330]/85 p-5 sm:p-6 shadow-xl backdrop-blur-xl"
+              className="intro-reveal relative mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-slate-900/10 dark:border-white/15 bg-gradient-to-br from-blue-50/90 via-white/90 to-purple-50/90 dark:from-[#0b183d]/90 dark:via-[#091330]/90 dark:to-[#18123a]/90 p-5 sm:p-6 shadow-xl backdrop-blur-xl"
             >
               <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-blue-600 dark:text-blue-300">
                 <span className="inline-flex items-center gap-1.5">
@@ -101,36 +105,100 @@ export function IntroductionSection() {
                 </span>
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-3">
+              {/* Existing Surat -> Ahmedabad Route Track */}
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)] items-center gap-2 sm:flex sm:items-center sm:justify-between sm:gap-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-                    <MapPin className="h-3.5 w-3.5 text-blue-500 shrink-0" />
-                    <span className="truncate">{t.intro.routeOriginLabel}</span>
+                  <div className="flex items-start gap-1 text-[10px] sm:text-xs font-mono leading-tight text-slate-500 dark:text-slate-400">
+                    <MapPin className="mt-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 text-blue-500 shrink-0" />
+                    <span>{t.intro.routeOriginLabel}</span>
                   </div>
-                  <div className="mt-0.5 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  <div className="mt-1 text-sm sm:text-base font-bold leading-snug text-slate-900 dark:text-white">
                     {t.intro.routeOrigin}
                   </div>
                 </div>
 
                 {/* Animated Connector Track */}
-                <div className="relative flex flex-1 items-center px-2">
+                <div className="relative flex w-full sm:flex-1 sm:min-w-[2.5rem] items-center px-1 sm:px-2">
                   <div className="h-0.5 w-full rounded-full bg-gradient-to-r from-blue-500/40 via-indigo-500 to-purple-500/70" />
                   <motion.span
-                    animate={{ x: [0, 26, 0] }}
+                    animate={{ x: [0, 24, 0] }}
                     transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute left-2 h-2.5 w-2.5 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 shadow-[0_0_10px_rgba(99,102,241,0.9)]"
+                    className="absolute left-1 sm:left-2 h-2.5 w-2.5 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 shadow-[0_0_10px_rgba(99,102,241,0.9)]"
                   />
                 </div>
 
                 <div className="min-w-0 text-right">
-                  <div className="flex items-center justify-end gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
-                    <span className="truncate">{t.intro.routeDestinationLabel}</span>
-                    <MapPin className="h-3.5 w-3.5 text-purple-500 shrink-0" />
+                  <div className="flex items-start justify-end gap-1 text-[10px] sm:text-xs font-mono leading-tight text-slate-500 dark:text-slate-400">
+                    <span>{t.intro.routeDestinationLabel}</span>
+                    <MapPin className="mt-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 text-purple-500 shrink-0" />
                   </div>
-                  <div className="mt-0.5 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  <div className="mt-1 text-sm sm:text-base font-bold leading-snug text-slate-900 dark:text-white">
                     {t.intro.routeDestination}
                   </div>
                 </div>
+              </div>
+
+              {/* Authentic Surat & Ahmedabad City Photographs */}
+              <div className="relative mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {/* Surat (Origin / Left) */}
+                <motion.div
+                  whileHover={{ y: -3, scale: 1.015 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-blue-500/20 dark:border-blue-400/25 bg-slate-900 shadow-lg shadow-blue-950/15"
+                >
+                  <Image
+                    src={SITE_ASSETS.suratCitySrc}
+                    alt={t.intro.suratPhotoAlt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 88vw, 210px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050816]/85 via-[#050816]/15 to-transparent"
+                  />
+                  <div className="absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#050816]/65 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
+                      <MapPin className="h-3 w-3 text-blue-400 shrink-0" />
+                      <span>{t.intro.routeOrigin}</span>
+                    </span>
+                  </div>
+                </motion.div>
+
+                {/* Center Journey Connector Badge (Desktop / Tablet) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:flex absolute left-1/2 top-1/2 z-10 h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white shadow-[0_0_16px_rgba(99,102,241,0.75)]"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </div>
+
+                {/* Ahmedabad (Current Base / Right) */}
+                <motion.div
+                  whileHover={{ y: -3, scale: 1.015 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-purple-500/25 dark:border-purple-400/30 bg-slate-900 shadow-lg shadow-purple-950/15"
+                >
+                  <Image
+                    src={SITE_ASSETS.ahmedabadCitySrc}
+                    alt={t.intro.ahmedabadPhotoAlt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 88vw, 210px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050816]/85 via-[#050816]/15 to-transparent"
+                  />
+                  <div className="absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-1.5">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#050816]/65 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-md">
+                      <MapPin className="h-3 w-3 text-purple-400 shrink-0" />
+                      <span>{t.intro.routeDestination}</span>
+                    </span>
+                  </div>
+                </motion.div>
               </div>
 
               <p className="mt-3.5 border-t border-slate-900/10 dark:border-white/10 pt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">

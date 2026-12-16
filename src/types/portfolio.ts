@@ -421,6 +421,8 @@ export interface SiteTranslations {
     routeCardTitle: string;
     routeStateLabel: string;
     routeCaption: string;
+    suratPhotoAlt: string;
+    ahmedabadPhotoAlt: string;
     interactiveHighlights: AboutInteractiveHighlight[];
     journeyTitle: string;
     journeyNodes: AboutJourneyNode[];
@@ -486,6 +488,7 @@ export interface SiteTranslations {
     currentChapterLabel: string;
     fullJourneyHeading: string;
     fullJourneySubheading: string;
+    replayEvolutionLabel: string;
   };
   certifications: {
     eyebrow: string;

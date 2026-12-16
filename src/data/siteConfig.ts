@@ -6,8 +6,10 @@ import type { CareerEntry, CertificationEntry, SocialProfileConfig } from "@/typ
  */
 export const SITE_ASSETS = {
   // Place image files in D:\Sheetal-Personal-Website\public\images\ and set paths like "/images/portrait.jpg"
-  heroPortraitSrc: null as string | null,
-  aboutPortraitSrc: null as string | null,
+  heroPortraitSrc: "/images/sheetal-hero-portrait.jpg" as string | null,
+  aboutPortraitSrc: "/images/sheetal-about-portrait.webp" as string | null,
+  suratCitySrc: "/images/cities/surat-tapi-riverfront.webp",
+  ahmedabadCitySrc: "/images/cities/ahmedabad-sabarmati-riverfront.webp",
 };
 
 export const CAREER_TIMELINE_ENTRIES: CareerEntry[] = [
