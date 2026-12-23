@@ -74,40 +74,6 @@ export interface ExpertiseCategory {
   accentColor: "blue" | "cyan" | "purple" | "violet";
 }
 
-export type ProjectFilterId = "all" | "android" | "ios" | "flutter" | "react-native";
-
-export type ProjectPlatformTag = Exclude<ProjectFilterId, "all">;
-
-export interface ProjectScreenshotItem {
-  id: string;
-  title: string;
-  caption: string;
-  imageSrc: string;
-}
-
-export interface PortfolioProjectItem {
-  id: string;
-  title: string;
-  platformTag: string;
-  category: string;
-  summary: string;
-  capabilities: string[];
-  roleTitle: string;
-  contribution: string;
-  responsibilities: string[];
-  challenges: string[];
-  learning: string;
-  deliveryHighlights: string[];
-  stackTags: string[];
-  filterPlatforms: ProjectPlatformTag[];
-  androidAvailable: boolean;
-  iosAvailable: boolean;
-  androidStoreUrl: string | null;
-  iosStoreUrl: string | null;
-  accentGradient: string;
-  screenshots: ProjectScreenshotItem[];
-}
-
 export interface WorkPhilosophyPrinciple {
   id: "people-first" | "ownership" | "continuous-learning" | "creative-thinking";
   step: string;
@@ -394,7 +360,6 @@ export interface SiteTranslations {
     experienceLine: string;
     description: string;
     ctaJourney: string;
-    ctaProjects: string;
     ctaConnect: string;
     scrollLabel: string;
     portraitTitle: string;
@@ -466,34 +431,6 @@ export interface SiteTranslations {
     capabilitiesSuffix: string;
     coreStackHighlightsLabel: string;
     categories: ExpertiseCategory[];
-  };
-  projects: {
-    eyebrow: string;
-    heading: string;
-    subheading: string;
-    viewCaseStudy: string;
-    modalTitleSuffix: string;
-    modalClose: string;
-    filters: { id: ProjectFilterId; label: string }[];
-    availabilityLabel: string;
-    capabilitiesHeading: string;
-    technologiesLabel: string;
-    roleHeading: string;
-    contributionHeading: string;
-    challengesHeading: string;
-    learningHeading: string;
-    highlightsHeading: string;
-    storesHeading: string;
-    storePendingNote: string;
-    openPlayStoreLabel: string;
-    openAppStoreLabel: string;
-    prevScreenLabel: string;
-    nextScreenLabel: string;
-    screensCountLabel: string;
-    viewScreenAriaPrefix: string;
-    emptyFilterTitle: string;
-    emptyFilterMessage: string;
-    resetFilterLabel: string;
   };
   career: {
     eyebrow: string;

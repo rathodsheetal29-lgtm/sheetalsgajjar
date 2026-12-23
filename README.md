@@ -47,7 +47,6 @@ Originally from Surat and currently leading mobile delivery in Ahmedabad, I tran
 | **About Me** | `#about` | Personal story from Surat to Ahmedabad, Resume PDF download, and work philosophy (*People First*, *Ownership*, *Continuous Learning*, *Creative Thinking*). |
 | **Career Journey** | `#career` | Interactive winding-road career progression (`2013` Surat → `2016` Pune → `2017` Surat → `2019` & `2023` Ahmedabad) with chapter avatars and full timeline view. |
 | **Skills & Expertise** | `#skills` | Filterable capability matrix across Mobile Development, Cloud & Technology, Delivery Leadership, and AI & Innovation. |
-| **Projects** | `#projects` | Delivery case studies for **Daisy / Snappoo**, **Konga**, **BARBRI Study Plan**, and **AI Gill**, featuring device screen galleries and verified store links. |
 | **Creative World** | `#creative-lab` | Creative initiatives including **KidsPro**, **Rishi & The Magic Bag**, YouTube & Instagram content, Music & Songwriting, AI tools, Photography/Video, Lifestyle, and **CorporateUnfiltered29**. |
 | **Achievements & Certifications** | `#achievements` | Impact counters, Scrum/PM/Generative AI certifications, and **M.Sc. IT** academic background (`Veer Narmad South Gujarat University`, `2013`). |
 | **Corporate Moments** | `#special-moments` | Verified recognition and anniversary milestone photography gallery with interactive lightbox preview. |
@@ -136,7 +135,6 @@ All portfolio copy, assets, and translations are separated cleanly from UI compo
 - `public/resume/Sheetal-Gajjar-Resume.pdf` — downloadable PDF resume
 - `src/data/siteConfig.ts` — portrait paths, career history entries, social URLs, resume link
 - `src/data/careerJourney.ts` & `src/data/locales/careerTranslations.ts` — career road milestones (`2013`–`2023`)
-- `src/data/projectsData.ts` & `src/data/locales/projectsTranslations.ts` — featured mobile case studies and store links
 - `src/data/achievementsData.ts` & `src/data/locales/achievementsTranslations.ts` — counters, certifications, education, corporate photographs
 - `src/data/creativeWorldData.ts` & `src/data/locales/creativeTranslations.ts` — Creative World initiatives (`KidsPro`, `Rishi & The Magic Bag`, etc.)
 - `src/data/corporateUnfilteredData.ts` — `CorporateUnfiltered29` profile configuration

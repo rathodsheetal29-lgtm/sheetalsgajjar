@@ -1,4 +1,4 @@
-import type { ExpertiseSkillItem, Locale, ProjectFilterId, SiteTranslations } from "@/types/portfolio";
+import type { ExpertiseSkillItem, Locale, SiteTranslations } from "@/types/portfolio";
 
 export const LOCALE_OPTIONS: {
   code: Locale;
@@ -10,16 +10,6 @@ export const LOCALE_OPTIONS: {
   { code: "hi", label: "हिन्दी", shortLabel: "हि", fullName: "हिन्दी" },
   { code: "gu", label: "ગુજરાતી", shortLabel: "ગુ", fullName: "ગુજરાતી" },
 ];
-
-function getProjectFilters(allLabel: string): { id: ProjectFilterId; label: string }[] {
-  return [
-    { id: "all", label: allLabel },
-    { id: "android", label: "Android" },
-    { id: "ios", label: "iOS" },
-    { id: "flutter", label: "Flutter" },
-    { id: "react-native", label: "React Native" },
-  ];
-}
 
 function getSkillsMobile(locale: Locale): ExpertiseSkillItem[] {
   if (locale === "hi") {
@@ -161,7 +151,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
         { id: "about", href: "#about", label: "About Me" },
         { id: "career", href: "#career", label: "My Journey" },
         { id: "skills", href: "#skills", label: "Expertise" },
-        { id: "projects", href: "#projects", label: "My Work" },
         { id: "creative-lab", href: "#creative-lab", label: "Creative Lab" },
         { id: "contact", href: "#contact", label: "Contact" },
       ],
@@ -181,7 +170,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       description:
         "Bridging technology, people and business goals to transform ideas into successful digital products — while exploring creativity beyond technology.",
       ctaJourney: "Explore My Journey",
-      ctaProjects: "View My Projects",
       ctaConnect: "Let's Connect",
       scrollLabel: "Scroll to explore",
       portraitTitle: "Portrait Placeholder",
@@ -492,36 +480,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
         },
       ],
     },
-    projects: {
-      eyebrow: "Selected Mobile Portfolio",
-      heading: "Projects & Delivery Case Studies",
-      subheading:
-        "Mobile applications guided through planning, cross-functional engineering alignment, QA, and multi-platform App Store & Google Play launches.",
-      viewCaseStudy: "Open Case Study",
-      modalTitleSuffix: "Delivery Case Study",
-      modalClose: "Close Case Study",
-      filters: getProjectFilters("All Projects"),
-      availabilityLabel: "Platforms",
-      capabilitiesHeading: "Key Product Capabilities",
-      technologiesLabel: "Platform & Focus Areas",
-      roleHeading: "My Role & Responsibilities",
-      contributionHeading: "My Contribution",
-      challengesHeading: "Delivery Challenges",
-      learningHeading: "Key Learning",
-      highlightsHeading: "Key Delivery Highlights",
-      storesHeading: "Official Store Links",
-      storePendingNote: "Editable Store Slot",
-      openPlayStoreLabel: "Google Play",
-      openAppStoreLabel: "App Store",
-      prevScreenLabel: "Previous screenshot",
-      nextScreenLabel: "Next screenshot",
-      screensCountLabel: "App Screens",
-      viewScreenAriaPrefix: "View",
-      emptyFilterTitle: "Editable Technology Filter",
-      emptyFilterMessage:
-        "No projects are currently tagged with this framework in src/data/projectsData.ts. Add confirmed framework tags there whenever needed rather than inventing unverified stacks.",
-      resetFilterLabel: "Show All Projects",
-    },
     career: {
       eyebrow: "My Career Journey",
       headingPrefix: "A Journey of",
@@ -709,7 +667,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
         { id: "about", href: "#about", label: "मेरे बारे में" },
         { id: "career", href: "#career", label: "मेरा सफर" },
         { id: "skills", href: "#skills", label: "विशेषज्ञता" },
-        { id: "projects", href: "#projects", label: "मेरा कार्य" },
         { id: "creative-lab", href: "#creative-lab", label: "क्रिएटिव लैब" },
         { id: "contact", href: "#contact", label: "संपर्क" },
       ],
@@ -729,7 +686,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       description:
         "तकनीक, लोगों और व्यावसायिक लक्ष्यों को जोड़कर विचारों को सफल डिजिटल उत्पादों में बदलना — और तकनीक से परे रचनात्मकता की खोज करना।",
       ctaJourney: "मेरी यात्रा देखें",
-      ctaProjects: "मेरे प्रोजेक्ट्स देखें",
       ctaConnect: "संपर्क करें",
       scrollLabel: "नीचे स्क्रॉल करें",
       portraitTitle: "पोर्ट्रेट प्लेसहोल्डर",
@@ -986,36 +942,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
         },
       ],
     },
-    projects: {
-      eyebrow: "चुनिंदा मोबाइल पोर्टफोलियो",
-      heading: "प्रोजेक्ट्स और डिलीवरी केस स्टडीज़",
-      subheading:
-        "Mobile Project Manager के रूप में योजना, क्रॉस-फ़ंक्शनल समन्वय, QA और Play Store / App Store लॉन्च तक निर्देशित मोबाइल उत्पाद।",
-      viewCaseStudy: "केस स्टडी देखें",
-      modalTitleSuffix: "डिलीवरी केस स्टडी",
-      modalClose: "बंद करें",
-      filters: getProjectFilters("सभी प्रोजेक्ट्स"),
-      availabilityLabel: "प्लेटफ़ॉर्म",
-      capabilitiesHeading: "प्रमुख उत्पाद क्षमताएँ",
-      technologiesLabel: "प्लेटफ़ॉर्म और फ़ोकस क्षेत्र",
-      roleHeading: "मेरी भूमिका और जिम्मेदारियाँ",
-      contributionHeading: "मेरा योगदान",
-      challengesHeading: "डिलीवरी चुनौतियाँ",
-      learningHeading: "मुख्य सीख",
-      highlightsHeading: "प्रमुख डिलीवरी बिंदु",
-      storesHeading: "आधिकारिक स्टोर लिंक",
-      storePendingNote: "एडिटेबल स्टोर स्लॉट",
-      openPlayStoreLabel: "Google Play",
-      openAppStoreLabel: "App Store",
-      prevScreenLabel: "पिछली स्क्रीन",
-      nextScreenLabel: "अगली स्क्रीन",
-      screensCountLabel: "ऐप स्क्रीन",
-      viewScreenAriaPrefix: "देखें",
-      emptyFilterTitle: "एडिटेबल टेक्नोलॉजी फ़िल्टर",
-      emptyFilterMessage:
-        "इस फ़्रेमवर्क टैग वाले प्रोजेक्ट्स प्रमाणित स्टैक टैग जोड़ने के बाद src/data/projectsData.ts से स्वतः दिखेंगे।",
-      resetFilterLabel: "सभी प्रोजेक्ट्स देखें",
-    },
     career: {
       eyebrow: "मेरी करियर यात्रा",
       headingPrefix: "प्रगति और नेतृत्व",
@@ -1197,7 +1123,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
         { id: "about", href: "#about", label: "મારા વિશે" },
         { id: "career", href: "#career", label: "મારી સફર" },
         { id: "skills", href: "#skills", label: "કુશળતા" },
-        { id: "projects", href: "#projects", label: "મારું કાર્ય" },
         { id: "creative-lab", href: "#creative-lab", label: "ક્રિએટિવ લેબ" },
         { id: "contact", href: "#contact", label: "સંપર્ક" },
       ],
@@ -1217,7 +1142,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
       description:
         "ટેકનોલોજી, લોકો અને વ્યવસાયિક લક્ષ્યોને જોડીને વિચારોને સફળ ડિજિટલ પ્રોડક્ટ્સમાં રૂપાંતરિત કરવા — અને ટેકનોલોજીથી આગળ સર્જનાત્મકતાની શોધ કરવી.",
       ctaJourney: "મારી સફર જુઓ",
-      ctaProjects: "મારા પ્રોજેક્ટ્સ જુઓ",
       ctaConnect: "ચાલો જોડાઈએ",
       scrollLabel: "વધુ જોવા સ્ક્રોલ કરો",
       portraitTitle: "પોર્ટ્રેટ પ્લેસહોલ્ડર",
@@ -1473,36 +1397,6 @@ export const TRANSLATIONS: Record<Locale, SiteTranslations> = {
           accentColor: "violet",
         },
       ],
-    },
-    projects: {
-      eyebrow: "પસંદગીના મોબાઇલ પ્રોજેક્ટ્સ",
-      heading: "પ્રોજેક્ટ્સ અને ડિલિવરી કેસ સ્ટડીઝ",
-      subheading:
-        "Mobile Project Manager તરીકે પ્લાનિંગ, ટીમ સંકલન, QA અને Play Store / App Store લોન્ચ સુધી માર્ગદર્શન પામેલા મોબાઇલ પ્રોડક્ટ્સ.",
-      viewCaseStudy: "કેસ સ્ટડી જુઓ",
-      modalTitleSuffix: "ડિલિવરી કેસ સ્ટડી",
-      modalClose: "બંધ કરો",
-      filters: getProjectFilters("તમામ પ્રોજેક્ટ્સ"),
-      availabilityLabel: "પ્લેટફોર્મ",
-      capabilitiesHeading: "મુખ્ય પ્રોડક્ટ સુવિધાઓ",
-      technologiesLabel: "પ્લેટફોર્મ અને ફોકસ વિસ્તારો",
-      roleHeading: "મારી ભૂમિકા અને જવાબદારીઓ",
-      contributionHeading: "મારું યોગદાન",
-      challengesHeading: "ડિલિવરી પડકારો",
-      learningHeading: "મુખ્ય શીખ",
-      highlightsHeading: "મુખ્ય ડિલિવરી મુદ્દાઓ",
-      storesHeading: "સત્તાવાર સ્ટોર લિંક્સ",
-      storePendingNote: "એડિટેબલ સ્ટોર સ્લોટ",
-      openPlayStoreLabel: "Google Play",
-      openAppStoreLabel: "App Store",
-      prevScreenLabel: "પાછલી સ્ક્રીન",
-      nextScreenLabel: "આગળની સ્ક્રીન",
-      screensCountLabel: "એપ સ્ક્રીન્સ",
-      viewScreenAriaPrefix: "જુઓ",
-      emptyFilterTitle: "એડિટેબલ ટેકનોલોજી ફિલ્ટર",
-      emptyFilterMessage:
-        "આ ફ્રેમવર્ક સાથે ટેગ કરેલા પ્રોજેક્ટ્સ src/data/projectsData.ts માં ચકાસાયેલ ટેગ ઉમેર્યા પછી અહીં દેખાશે.",
-      resetFilterLabel: "બધા પ્રોજેક્ટ્સ જુઓ",
     },
     career: {
       eyebrow: "મારી કારકિર્દી સફર",

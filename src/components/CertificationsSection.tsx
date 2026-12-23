@@ -142,7 +142,7 @@ export function CertificationsSection() {
   return (
     <section
       id="achievements"
-      className="relative scroll-mt-24 overflow-x-clip border-y border-border-subtle bg-surface py-20 sm:py-24"
+      className="relative scroll-mt-24 overflow-x-clip border-b border-border-subtle bg-surface py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div

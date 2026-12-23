@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   ChevronDown,
   Cpu,
-  FolderKanban,
   Globe,
   Home,
   Mail,
@@ -24,7 +23,6 @@ const NAV_ITEM_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   about: UserRound,
   career: Route,
   skills: Cpu,
-  projects: FolderKanban,
   "creative-lab": Palette,
   contact: Mail,
 };

@@ -5,7 +5,6 @@ import {
   ArrowDown,
   ArrowRight,
   Compass,
-  FolderGit2,
   MessageSquareHeart,
   Sparkles,
 } from "lucide-react";
@@ -159,14 +158,6 @@ export function HeroSection() {
               <Compass className="h-4 w-4" />
               <span>{t.hero.ctaJourney}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </MagneticLink>
-
-            <MagneticLink
-              href="#projects"
-              className="inline-flex items-center gap-2.5 rounded-full border border-border-accent bg-surface/80 px-6 py-3.5 text-sm font-semibold text-foreground transition-colors duration-200 hover:bg-card"
-            >
-              <FolderGit2 className="h-4 w-4 text-champagne-text" />
-              <span>{t.hero.ctaProjects}</span>
             </MagneticLink>
 
             <MagneticLink

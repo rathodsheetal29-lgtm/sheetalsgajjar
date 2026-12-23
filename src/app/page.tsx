@@ -10,9 +10,6 @@ import { SocialMediaSection } from "@/components/SocialMediaSection";
 const CareerTimelineSection = dynamic(() =>
   import("@/components/CareerTimelineSection").then((m) => m.CareerTimelineSection)
 );
-const FeaturedProjectsSection = dynamic(() =>
-  import("@/components/FeaturedProjectsSection").then((m) => m.FeaturedProjectsSection)
-);
 const CertificationsSection = dynamic(() =>
   import("@/components/CertificationsSection").then((m) => m.CertificationsSection)
 );
@@ -43,7 +40,6 @@ export default function Home() {
         <WorkPhilosophySection />
         <CareerTimelineSection />
         <TechnicalExpertiseSection />
-        <FeaturedProjectsSection />
         <CertificationsSection />
         <SpecialMomentsSection />
         <BeyondTechSection />
