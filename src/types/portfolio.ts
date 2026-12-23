@@ -336,6 +336,11 @@ export interface LocalizedAchievementsTranslations {
   previewBadge: string;
   modalEyebrow: string;
   modalCloseLabel: string;
+  educationEyebrow: string;
+  educationHeading: string;
+  educationDegree: string;
+  educationUniversity: string;
+  educationYear: string;
 }
 
 export interface LocalizedMomentsTranslations {
@@ -437,6 +442,7 @@ export interface SiteTranslations {
     photoSubtitle: string;
     photoHint: string;
     careerCta: string;
+    resumeCta: string;
   };
   philosophy: {
     eyebrow: string;
@@ -579,6 +585,7 @@ export interface SiteTranslations {
     linkedinLabel: string;
     instagramLabel: string;
     emailCta: string;
+    resumeLabel: string;
     topLink: string;
     copyright: string;
   };

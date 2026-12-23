@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUp,
   ArrowUpRight,
+  FileDown,
   Mail,
   MapPin,
   MessageCircle,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import { InstagramIcon, LinkedInIcon } from "@/components/icons/BrandIcons";
 import { CONTACT_PROFILE } from "@/data/contactData";
+import { SITE_ASSETS } from "@/data/siteConfig";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function ConnectFooter() {
@@ -158,6 +160,20 @@ export function ConnectFooter() {
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t.connect.whatsappCta}</span>
           </a>
+
+          {SITE_ASSETS.resumePdfSrc && (
+            <>
+              <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-champagne sm:inline-block" />
+              <a
+                href={SITE_ASSETS.resumePdfSrc}
+                download="Sheetal-Gajjar-Resume.pdf"
+                className="inline-flex items-center gap-1.5 font-medium text-champagne-text hover:underline"
+              >
+                <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t.connect.resumeLabel}</span>
+              </a>
+            </>
+          )}
         </div>
 
         {/* Preserved Bottom Footer Bar & Working Social Links */}

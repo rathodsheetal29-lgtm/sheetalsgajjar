@@ -8,6 +8,7 @@ import {
   Briefcase,
   CheckCircle2,
   Compass,
+  FileDown,
   MapPin,
   Sparkles,
 } from "lucide-react";
@@ -324,7 +325,18 @@ export function IntroductionSection() {
               </div>
             </div>
 
-            <div className="intro-reveal mt-8">
+            <div className="intro-reveal mt-8 flex flex-wrap items-center gap-4">
+              {SITE_ASSETS.resumePdfSrc && (
+                <a
+                  href={SITE_ASSETS.resumePdfSrc}
+                  download="Sheetal-Gajjar-Resume.pdf"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-accent-ink shadow-md transition-opacity hover:opacity-92"
+                >
+                  <FileDown className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.intro.resumeCta}</span>
+                </a>
+              )}
+
               <a
                 href="#career"
                 className="group inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-champagne-text transition-colors hover:text-foreground"

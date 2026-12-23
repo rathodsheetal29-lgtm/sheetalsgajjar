@@ -8,6 +8,7 @@ import {
   BadgeCheck,
   Bot,
   Cpu,
+  GraduationCap,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -215,6 +216,39 @@ export function CertificationsSection() {
                 onOpenPreview={(c, src) => setPreviewModal({ cert: c, src })}
               />
             ))}
+          </div>
+        </div>
+
+        {/* 3. Academic Education */}
+        <div className="mt-12">
+          <div className="mb-5">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-champagne-text">
+              {labels.educationEyebrow}
+            </p>
+            <h3 className="mt-1 font-display text-2xl font-bold text-foreground sm:text-3xl">
+              {labels.educationHeading}
+            </h3>
+          </div>
+
+          <div className="editorial-card relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl p-6 sm:flex-row sm:items-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-champagne via-accent to-champagne"
+            />
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-accent bg-surface text-accent">
+                <GraduationCap className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <div>
+                <h4 className="font-display text-xl font-bold text-foreground sm:text-2xl">
+                  {labels.educationDegree}
+                </h4>
+                <p className="mt-1 text-sm text-muted">{labels.educationUniversity}</p>
+              </div>
+            </div>
+            <span className="w-fit rounded-md border border-border-accent bg-surface px-3 py-1 font-mono text-xs font-semibold text-champagne-text">
+              {labels.educationYear}
+            </span>
           </div>
         </div>
       </div>
